@@ -1,0 +1,217 @@
+/* MLB Moneyline Bet Cards — client logic.
+   Model win-probabilities come precomputed in data/slate.json. The odds math
+   (de-vig Pinnacle -> blend with model -> edge -> quarter-Kelly) runs here so it
+   updates live as you type, using the same params the Python engine used. */
+
+const state = { slate: null, params: null, bankroll: 1000, date: null };
+
+/* ---------- odds math (mirrors engine/model.py) ---------- */
+const americanToProb = o => o == null ? null : (o > 0 ? 100 / (o + 100) : (-o) / (-o + 100));
+const americanToDecimal = o => o == null ? null : 1 + (o > 0 ? o / 100 : 100 / -o);
+function probToAmerican(p){
+  if(!p || p <= 0 || p >= 1) return null;
+  return p > 0.5 ? Math.round(-100 * p / (1 - p)) : Math.round(100 * (1 - p) / p);
+}
+function devigTwoWay(home, away){
+  const ph = americanToProb(home), pa = americanToProb(away);
+  if(ph == null || pa == null) return [null, null];
+  const t = ph + pa; return [ph / t, pa / t];
+}
+function blendWithMarket(pModel, pMarket, w){
+  return pMarket == null ? pModel : w * pModel + (1 - w) * pMarket;
+}
+function kellyStake(prob, best, bankroll, P){
+  const dec = americanToDecimal(best);
+  if(dec == null || prob == null) return [0, 0];
+  const b = dec - 1; if(b <= 0) return [0, 0];
+  const full = (b * prob - (1 - prob)) / b;
+  if(full <= 0) return [0, 0];
+  const frac = Math.min(full * P.kelly_fraction, P.max_stake_frac);
+  return [Math.round(bankroll * frac * 100) / 100, frac];
+}
+const fmtOdds = o => o == null ? "—" : (o > 0 ? "+" + o : "" + o);
+const pct = x => (x * 100).toFixed(1) + "%";
+
+/* ---------- persistence ---------- */
+const oddsKey = () => "mlb_odds_" + state.date;
+function loadOdds(){ try { return JSON.parse(localStorage.getItem(oddsKey())) || {}; } catch { return {}; } }
+function saveOdds(o){ localStorage.setItem(oddsKey(), JSON.stringify(o)); }
+function loadBankroll(){ const v = parseFloat(localStorage.getItem("mlb_bankroll")); return isNaN(v) ? 1000 : v; }
+
+/* ---------- parse a typed american-odds value ---------- */
+function parseOdds(str){
+  if(str == null) return null;
+  const s = ("" + str).trim().replace(/\s/g, "");
+  if(s === "" || s === "+" || s === "-") return null;
+  const n = Number(s);
+  return isNaN(n) ? null : n;
+}
+
+/* ---------- render ---------- */
+function spLine(sp){
+  const bits = [`RA9 <span class="v">${sp.ra9 ?? "—"}</span>`];
+  if(sp.fip != null) bits.push(`FIP <span class="v">${sp.fip}</span>`);
+  if(sp.xera != null) bits.push(`xERA <span class="v">${sp.xera}</span>`);
+  return `<b>${sp.name}</b><span class="rp">${bits.join(" · ")}</span>`;
+}
+
+function buildCard(game, savedOdds){
+  const tpl = document.getElementById("card-tpl").content.cloneNode(true);
+  const root = tpl.querySelector(".card");
+  const a = game.away, h = game.home, m = game.model;
+  root.style.setProperty("--awayc", a.primary);
+  root.style.setProperty("--homec", h.primary);
+  root.dataset.pk = game.gamePk;
+
+  const aw = root.querySelector(".team.away"), hm = root.querySelector(".team.home");
+  aw.querySelector(".logo").src = a.logo; aw.querySelector(".abbr").textContent = a.abbr;
+  aw.querySelector(".full").textContent = a.short;
+  hm.querySelector(".logo").src = h.logo; hm.querySelector(".abbr").textContent = h.abbr;
+  hm.querySelector(".full").textContent = h.short;
+
+  const t = game.gameTime ? new Date(game.gameTime).toLocaleTimeString([], {hour:"numeric", minute:"2-digit"}) : "";
+  root.querySelector(".gtime").textContent = t;
+
+  root.querySelector(".away-sp").innerHTML = spLine(game.away_sp);
+  root.querySelector(".home-sp").innerHTML = spLine(game.home_sp);
+
+  root.querySelector(".away-fill").style.width = (m.p_away * 100) + "%";
+  root.querySelector(".home-fill").style.width = (m.p_home * 100) + "%";
+  root.querySelector(".awayp").textContent = `${a.abbr} ${pct(m.p_away)}`;
+  root.querySelector(".homep").textContent = `${pct(m.p_home)} ${h.abbr}`;
+  let env = `proj ${m.er_away}–${m.er_home}`;
+  if(game.weather && game.weather.applied && game.weather.temp_f != null)
+    env += ` · ${Math.round(game.weather.temp_f)}°`;
+  root.querySelector(".env").textContent = env;
+
+  // labels w/ color dots
+  const al = root.querySelector(".away-label"), hl = root.querySelector(".home-label");
+  al.innerHTML = `<span class="dot" style="background:${a.primary}"></span>${a.abbr}`;
+  hl.innerHTML = `<span class="dot" style="background:${h.primary}"></span>${h.abbr}`;
+
+  // restore saved odds
+  const fields = ["away-best","away-pin","home-best","home-pin"];
+  fields.forEach(f => {
+    const el = root.querySelector("." + f);
+    if(savedOdds && savedOdds[f] != null) el.value = savedOdds[f];
+    el.addEventListener("input", () => onOddsChange(game, root));
+  });
+
+  recompute(game, root);
+  return root;
+}
+
+function onOddsChange(game, root){
+  const all = loadOdds();
+  const o = {};
+  ["away-best","away-pin","home-best","home-pin"].forEach(f => { o[f] = root.querySelector("." + f).value; });
+  all[game.gamePk] = o;
+  saveOdds(all);
+  recompute(game, root);
+}
+
+function recompute(game, root){
+  const P = state.params, m = game.model, BR = state.bankroll;
+  const aBest = parseOdds(root.querySelector(".away-best").value);
+  const aPin  = parseOdds(root.querySelector(".away-pin").value);
+  const hBest = parseOdds(root.querySelector(".home-best").value);
+  const hPin  = parseOdds(root.querySelector(".home-pin").value);
+
+  const [hNov, aNov] = devigTwoWay(hPin, aPin);   // null unless both Pinnacle sides entered
+  const pHome = blendWithMarket(m.p_home, hNov, P.market_blend);
+  const pAway = 1 - pHome;
+
+  const sides = [
+    {key:"away", p:pAway, nov:aNov, best:aBest, team:game.away,
+     edgeEl:root.querySelector(".away-edge")},
+    {key:"home", p:pHome, nov:hNov, best:hBest, team:game.home,
+     edgeEl:root.querySelector(".home-edge")},
+  ];
+
+  let bestPlay = null;
+  for(const s of sides){
+    s.edge = s.nov == null ? null : s.p - s.nov;
+    const el = s.edgeEl;
+    el.classList.remove("pos", "neg");           // keep the .{side}-edge locator class
+    if(s.edge == null){ el.textContent = "—"; }
+    else {
+      el.textContent = (s.edge >= 0 ? "+" : "") + (s.edge * 100).toFixed(1) + "%";
+      el.classList.add(s.edge > 0 ? "pos" : "neg");
+    }
+    if(s.edge != null && s.edge >= P.min_edge && s.best != null){
+      const [stake, frac] = kellyStake(s.p, s.best, BR, P);
+      if(stake > 0 && (!bestPlay || s.edge > bestPlay.edge))
+        bestPlay = {side:s, stake, frac};
+    }
+  }
+
+  const rec = root.querySelector(".rec");
+  if(bestPlay){
+    const s = bestPlay.side;
+    const units = (bestPlay.stake / (BR * 0.01)).toFixed(1);
+    rec.className = "rec play";
+    rec.innerHTML = `<span class="tag">Bet</span>
+      <span><b>${s.team.abbr}</b> ${fmtOdds(s.best)} —
+      <span class="stake">$${bestPlay.stake.toFixed(2)}</span>
+      <span class="units">(${units}u · ${pct(s.p)} win · edge +${(s.edge*100).toFixed(1)}%)</span></span>`;
+    root.classList.add("is-bet");
+  } else {
+    rec.className = "rec";
+    root.classList.remove("is-bet");
+    const fairA = probToAmerican(pAway), fairH = probToAmerican(pHome);
+    const haveAnyPin = [aPin, hPin].some(x => x != null);
+    rec.innerHTML = haveAnyPin
+      ? `<span>No qualifying edge (need ≥ ${(P.min_edge*100).toFixed(0)}% vs Pinnacle).
+         Fair: ${game.away.abbr} ${fmtOdds(fairA)} / ${game.home.abbr} ${fmtOdds(fairH)}</span>`
+      : `<span>Fair line: ${game.away.abbr} ${fmtOdds(fairA)} / ${game.home.abbr} ${fmtOdds(fairH)}.
+         Enter both Pinnacle prices for an edge.</span>`;
+  }
+}
+
+/* ---------- boot ---------- */
+async function init(){
+  const brInput = document.getElementById("bankroll");
+  state.bankroll = loadBankroll();
+  brInput.value = state.bankroll;
+  brInput.addEventListener("input", () => {
+    const v = parseFloat(brInput.value); state.bankroll = isNaN(v) ? 0 : v;
+    localStorage.setItem("mlb_bankroll", state.bankroll);
+    renderAll();
+  });
+
+  try {
+    const res = await fetch("data/slate.json?" + Date.now());
+    state.slate = await res.json();
+  } catch(e){
+    document.getElementById("cards").innerHTML =
+      `<div class="empty">Couldn't load today's slate.<br>${e}</div>`;
+    return;
+  }
+  state.params = state.slate.params;
+  state.date = state.slate.date;
+
+  const d = new Date(state.slate.date + "T12:00:00");
+  document.getElementById("slate-date").textContent =
+    d.toLocaleDateString([], {weekday:"long", month:"long", day:"numeric", year:"numeric"});
+  const gen = new Date(state.slate.generated_at);
+  document.getElementById("meta").innerHTML =
+    `${state.slate.games.length} games · ratings ${state.slate.season}<br>updated ${gen.toLocaleString()}`;
+  document.getElementById("footnote").innerHTML =
+    `Model blends with Pinnacle no-vig (${Math.round(state.params.market_blend*100)}/${Math.round((1-state.params.market_blend)*100)}) ·
+     bets flagged at ≥ ${(state.params.min_edge*100).toFixed(0)}% edge ·
+     ¼-Kelly capped ${(state.params.max_stake_frac*100).toFixed(0)}% · entries saved on this device.`;
+
+  renderAll();
+}
+
+function renderAll(){
+  const wrap = document.getElementById("cards");
+  wrap.innerHTML = "";
+  const saved = loadOdds();
+  if(!state.slate.games.length){
+    wrap.innerHTML = `<div class="empty">No games scheduled today.</div>`; return;
+  }
+  for(const g of state.slate.games) wrap.appendChild(buildCard(g, saved[g.gamePk]));
+}
+
+init();

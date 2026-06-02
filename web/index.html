@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MLB Moneyline Model — Bet Cards</title>
+<link rel="preconnect" href="https://www.mlbstatic.com" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="diamond">◆</span>
+    <div>
+      <h1>MLB Moneyline Model</h1>
+      <div class="subtitle" id="slate-date">Loading slate…</div>
+    </div>
+  </div>
+  <div class="controls">
+    <label class="bankroll">
+      Bankroll
+      <span class="dollar">$</span>
+      <input type="number" id="bankroll" min="0" step="50" value="1000" />
+    </label>
+    <div class="meta" id="meta"></div>
+  </div>
+</header>
+
+<main id="cards" class="cards"></main>
+
+<footer class="foot">
+  <span id="footnote"></span>
+</footer>
+
+<template id="card-tpl">
+  <article class="card">
+    <div class="card-accent"></div>
+    <div class="card-head">
+      <div class="matchup">
+        <div class="team away">
+          <img class="logo" alt="" />
+          <div class="tname"><span class="abbr"></span><span class="full"></span></div>
+        </div>
+        <div class="at">@</div>
+        <div class="team home">
+          <img class="logo" alt="" />
+          <div class="tname"><span class="abbr"></span><span class="full"></span></div>
+        </div>
+      </div>
+      <div class="gtime"></div>
+    </div>
+
+    <div class="pitchers">
+      <div class="sp away-sp"></div>
+      <div class="sp home-sp"></div>
+    </div>
+
+    <div class="probbar"><div class="probfill away-fill"></div><div class="probfill home-fill"></div></div>
+    <div class="probrow">
+      <span class="awayp"></span>
+      <span class="env"></span>
+      <span class="homep"></span>
+    </div>
+
+    <div class="oddsgrid">
+      <div class="ohead"></div>
+      <div class="ohead">Best</div>
+      <div class="ohead">Pinnacle</div>
+      <div class="ohead">Edge</div>
+
+      <div class="orow-label away-label"></div>
+      <input class="oin away-best" inputmode="numeric" placeholder="+120" />
+      <input class="oin away-pin"  inputmode="numeric" placeholder="+125" />
+      <div class="edge away-edge">—</div>
+
+      <div class="orow-label home-label"></div>
+      <input class="oin home-best" inputmode="numeric" placeholder="-130" />
+      <input class="oin home-pin"  inputmode="numeric" placeholder="-135" />
+      <div class="edge home-edge">—</div>
+    </div>
+
+    <div class="rec"></div>
+  </article>
+</template>
+
+<script src="app.js"></script>
+</body>
+</html>
