@@ -82,6 +82,11 @@ def _resolve(team_obj):
 
 def best_and_consensus(books):
     """Best available odds per side (line shopping) + consensus no-vig probs."""
+    # drop malformed lines (american odds must be <= -100 or >= +100)
+    books = [(h, a) for (h, a) in books
+             if not (-100 < h < 100) and not (-100 < a < 100)]
+    if not books:
+        return None, None, None
     home_best = max(b[0] for b in books)  # most favorable home price (max american)
     away_best = max(b[1] for b in books)
     # consensus no-vig: average each book's no-vig home prob

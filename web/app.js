@@ -6,8 +6,8 @@
 const state = { slate: null, params: null, bankroll: 1000, date: null };
 
 /* ---------- odds math (mirrors engine/model.py) ---------- */
-const americanToProb = o => o == null ? null : (o > 0 ? 100 / (o + 100) : (-o) / (-o + 100));
-const americanToDecimal = o => o == null ? null : 1 + (o > 0 ? o / 100 : 100 / -o);
+const americanToProb = o => (o == null || (o > -100 && o < 100)) ? null : (o > 0 ? 100 / (o + 100) : (-o) / (-o + 100));
+const americanToDecimal = o => (o == null || (o > -100 && o < 100)) ? null : 1 + (o > 0 ? o / 100 : 100 / -o);
 function probToAmerican(p){
   if(!p || p <= 0 || p >= 1) return null;
   return p > 0.5 ? Math.round(-100 * p / (1 - p)) : Math.round(100 * (1 - p) / p);
@@ -15,7 +15,7 @@ function probToAmerican(p){
 function devigTwoWay(home, away){
   const ph = americanToProb(home), pa = americanToProb(away);
   if(ph == null || pa == null) return [null, null];
-  const t = ph + pa; return [ph / t, pa / t];
+  const t = ph + pa; if(t <= 0) return [null, null]; return [ph / t, pa / t];
 }
 function blendWithMarket(pModel, pMarket, w){
   return pMarket == null ? pModel : w * pModel + (1 - w) * pMarket;

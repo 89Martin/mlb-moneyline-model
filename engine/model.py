@@ -133,7 +133,8 @@ def win_prob_from_runs(er_home, er_away, p=PARAMS):
 # market: odds conversion, de-vig, blend
 # --------------------------------------------------------------------------- #
 def american_to_prob(odds):
-    if odds is None:
+    # valid american odds are <= -100 or >= +100; anything else is bad data
+    if odds is None or -100 < odds < 100:
         return None
     return 100.0 / (odds + 100.0) if odds > 0 else (-odds) / (-odds + 100.0)
 
@@ -156,6 +157,8 @@ def devig_two_way(home_odds, away_odds):
     if ph is None or pa is None:
         return None, None
     tot = ph + pa
+    if tot <= 0:
+        return None, None
     return ph / tot, pa / tot
 
 
