@@ -1,18 +1,18 @@
 {
   "date": "2026-06-05",
   "season": 2026,
-  "generated_at": "2026-06-03T07:58:28.149611Z",
+  "generated_at": "2026-06-03T17:17:07.927396Z",
   "bankroll": 1000.0,
   "params": {
     "market_blend": 0.6,
-    "min_edge": 0.02,
+    "min_edge": 0.03,
     "kelly_fraction": 0.25,
     "max_stake_frac": 0.05
   },
   "league": {
     "woba": 0.3145,
-    "rg": 4.429,
-    "era": 4.108
+    "rg": 4.423,
+    "era": 4.115
   },
   "games": [
     {
@@ -39,29 +39,29 @@
       },
       "away_sp": {
         "name": "TBD",
-        "ra9": 4.11,
+        "ra9": 4.12,
         "fip": null,
         "xera": null
       },
       "home_sp": {
         "name": "TBD",
-        "ra9": 4.11,
+        "ra9": 4.12,
         "fip": null,
         "xera": null
       },
       "model": {
-        "p_home": 0.5611150991053192,
-        "p_away": 0.4388849008946808,
-        "er_home": 4.43,
-        "er_away": 4.0
+        "p_home": 0.5605279378524795,
+        "p_away": 0.43947206214752055,
+        "er_home": 4.47,
+        "er_away": 4.04
       },
       "park_factor": 100,
       "weather": {
         "applied": true,
-        "temp_f": 79.8,
-        "wind_mph": 13.3,
-        "wind_dir": 216,
-        "carry": -1.0
+        "temp_f": 76.9,
+        "wind_mph": 11.1,
+        "wind_dir": 236,
+        "carry": -0.95
       }
     },
     {
@@ -88,27 +88,27 @@
       },
       "away_sp": {
         "name": "TBD",
-        "ra9": 4.11,
+        "ra9": 4.12,
         "fip": null,
         "xera": null
       },
       "home_sp": {
-        "name": "TBD",
-        "ra9": 4.11,
-        "fip": null,
-        "xera": null
+        "name": "Framber Valdez",
+        "ra9": 4.21,
+        "fip": 4.24,
+        "xera": 4.37
       },
       "model": {
-        "p_home": 0.4723524131094535,
-        "p_away": 0.5276475868905466,
-        "er_home": 3.88,
-        "er_away": 4.34
+        "p_home": 0.4696794718717735,
+        "p_away": 0.5303205281282265,
+        "er_home": 3.91,
+        "er_away": 4.4
       },
       "park_factor": 97,
       "weather": {
         "applied": true,
-        "temp_f": 82.2,
-        "wind_mph": 12.6,
+        "temp_f": 81.5,
+        "wind_mph": 13.6,
         "wind_dir": 237,
         "carry": 0.05
       }
@@ -136,30 +136,30 @@
         "logo": "https://www.mlbstatic.com/team-logos/143.svg"
       },
       "away_sp": {
-        "name": "TBD",
-        "ra9": 4.11,
-        "fip": null,
-        "xera": null
+        "name": "Anthony Kay",
+        "ra9": 4.78,
+        "fip": 5.29,
+        "xera": 5.66
       },
       "home_sp": {
         "name": "TBD",
-        "ra9": 4.11,
+        "ra9": 4.12,
         "fip": null,
         "xera": null
       },
       "model": {
-        "p_home": 0.4725849676779346,
-        "p_away": 0.5274150323220654,
-        "er_home": 4.22,
-        "er_away": 4.67
+        "p_home": 0.5203599454907883,
+        "p_away": 0.47964005450921166,
+        "er_home": 4.62,
+        "er_away": 4.59
       },
       "park_factor": 102,
       "weather": {
         "applied": true,
-        "temp_f": 85.8,
-        "wind_mph": 8.8,
-        "wind_dir": 277,
-        "carry": -0.03
+        "temp_f": 84.4,
+        "wind_mph": 7.8,
+        "wind_dir": 267,
+        "carry": -0.21
       }
     },
     {
@@ -186,29 +186,29 @@
       },
       "away_sp": {
         "name": "TBD",
-        "ra9": 4.11,
+        "ra9": 4.12,
         "fip": null,
         "xera": null
       },
       "home_sp": {
         "name": "TBD",
-        "ra9": 4.11,
+        "ra9": 4.12,
         "fip": null,
         "xera": null
       },
       "model": {
-        "p_home": 0.595312582093516,
-        "p_away": 0.404687417906484,
-        "er_home": 4.53,
-        "er_away": 3.74
+        "p_home": 0.5921733447490138,
+        "p_away": 0.40782665525098616,
+        "er_home": 4.47,
+        "er_away": 3.71
       },
       "park_factor": 100,
       "weather": {
         "applied": true,
-        "temp_f": 87.9,
-        "wind_mph": 11.6,
-        "wind_dir": 268,
-        "carry": -0.97
+        "temp_f": 86.6,
+        "wind_mph": 12.8,
+        "wind_dir": 264,
+        "carry": -0.99
       }
     },
     {
@@ -235,29 +235,29 @@
       },
       "away_sp": {
         "name": "TBD",
-        "ra9": 4.11,
+        "ra9": 4.12,
         "fip": null,
         "xera": null
       },
       "home_sp": {
         "name": "TBD",
-        "ra9": 4.11,
+        "ra9": 4.12,
         "fip": null,
         "xera": null
       },
       "model": {
-        "p_home": 0.522325360946618,
-        "p_away": 0.47767463905338203,
-        "er_home": 4.44,
+        "p_home": 0.5190387856691259,
+        "p_away": 0.48096121433087413,
+        "er_home": 4.4,
         "er_away": 4.39
       },
       "park_factor": 102,
       "weather": {
         "applied": true,
-        "temp_f": 72.7,
-        "wind_mph": 10.4,
-        "wind_dir": 227,
-        "carry": -0.47
+        "temp_f": 67.5,
+        "wind_mph": 7.2,
+        "wind_dir": 206,
+        "carry": -0.75
       }
     },
     {
@@ -283,30 +283,30 @@
         "logo": "https://www.mlbstatic.com/team-logos/146.svg"
       },
       "away_sp": {
-        "name": "TBD",
-        "ra9": 4.11,
-        "fip": null,
-        "xera": null
+        "name": "Drew Rasmussen",
+        "ra9": 3.81,
+        "fip": 3.71,
+        "xera": 3.3
       },
       "home_sp": {
         "name": "Tyler Phillips",
-        "ra9": 3.85,
+        "ra9": 3.86,
         "fip": 3.33,
         "xera": 3.57
       },
       "model": {
-        "p_home": 0.48914697295815707,
-        "p_away": 0.510853027041843,
-        "er_home": 4.14,
-        "er_away": 4.43
+        "p_home": 0.4806493117932432,
+        "p_away": 0.5193506882067568,
+        "er_home": 3.99,
+        "er_away": 4.36
       },
       "park_factor": 97,
       "weather": {
         "applied": true,
-        "temp_f": 81.7,
-        "wind_mph": 11.6,
-        "wind_dir": 74,
-        "carry": 0.59
+        "temp_f": 81.3,
+        "wind_mph": 11.5,
+        "wind_dir": 73,
+        "carry": 0.57
       }
     },
     {
@@ -333,29 +333,29 @@
       },
       "away_sp": {
         "name": "TBD",
-        "ra9": 4.11,
+        "ra9": 4.12,
         "fip": null,
         "xera": null
       },
       "home_sp": {
         "name": "TBD",
-        "ra9": 4.11,
+        "ra9": 4.12,
         "fip": null,
         "xera": null
       },
       "model": {
-        "p_home": 0.569345026571389,
-        "p_away": 0.43065497342861103,
-        "er_home": 5.06,
-        "er_away": 4.54
+        "p_home": 0.5622347462900167,
+        "p_away": 0.4377652537099833,
+        "er_home": 5.02,
+        "er_away": 4.58
       },
       "park_factor": 101,
       "weather": {
         "applied": true,
-        "temp_f": 83.1,
-        "wind_mph": 10.0,
-        "wind_dir": 156,
-        "carry": 0.98
+        "temp_f": 85.2,
+        "wind_mph": 9.1,
+        "wind_dir": 147,
+        "carry": 1.0
       }
     },
     {
@@ -382,29 +382,29 @@
       },
       "away_sp": {
         "name": "TBD",
-        "ra9": 4.11,
+        "ra9": 4.12,
         "fip": null,
         "xera": null
       },
       "home_sp": {
         "name": "TBD",
-        "ra9": 4.11,
+        "ra9": 4.12,
         "fip": null,
         "xera": null
       },
       "model": {
-        "p_home": 0.49787518515999785,
-        "p_away": 0.5021248148400022,
-        "er_home": 4.64,
-        "er_away": 4.84
+        "p_home": 0.496047851975853,
+        "p_away": 0.503952148024147,
+        "er_home": 4.57,
+        "er_away": 4.79
       },
       "park_factor": 101,
       "weather": {
         "applied": true,
-        "temp_f": 85.6,
-        "wind_mph": 8.2,
-        "wind_dir": 167,
-        "carry": -1.0
+        "temp_f": 87.2,
+        "wind_mph": 11.5,
+        "wind_dir": 172,
+        "carry": -0.99
       }
     },
     {
@@ -442,18 +442,18 @@
         "xera": 6.23
       },
       "model": {
-        "p_home": 0.5640624157679608,
-        "p_away": 0.4359375842320392,
-        "er_home": 5.21,
-        "er_away": 4.74
+        "p_home": 0.564537710373865,
+        "p_away": 0.435462289626135,
+        "er_home": 5.09,
+        "er_away": 4.62
       },
       "park_factor": 98,
       "weather": {
         "applied": true,
-        "temp_f": 88.1,
-        "wind_mph": 2.3,
-        "wind_dir": 287,
-        "carry": -0.71
+        "temp_f": 79.8,
+        "wind_mph": 5.0,
+        "wind_dir": 262,
+        "carry": -0.94
       }
     },
     {
@@ -486,23 +486,23 @@
       },
       "home_sp": {
         "name": "TBD",
-        "ra9": 4.11,
+        "ra9": 4.12,
         "fip": null,
         "xera": null
       },
       "model": {
-        "p_home": 0.4895582628054779,
-        "p_away": 0.5104417371945221,
-        "er_home": 3.83,
-        "er_away": 4.12
+        "p_home": 0.4866739480733415,
+        "p_away": 0.5133260519266585,
+        "er_home": 3.82,
+        "er_away": 4.13
       },
       "park_factor": 101,
       "weather": {
         "applied": true,
-        "temp_f": 86.5,
-        "wind_mph": 9.1,
-        "wind_dir": 144,
-        "carry": -0.41
+        "temp_f": 89.2,
+        "wind_mph": 9.5,
+        "wind_dir": 153,
+        "carry": -0.54
       }
     },
     {
@@ -529,29 +529,29 @@
       },
       "away_sp": {
         "name": "TBD",
-        "ra9": 4.11,
+        "ra9": 4.12,
         "fip": null,
         "xera": null
       },
       "home_sp": {
-        "name": "TBD",
-        "ra9": 4.11,
-        "fip": null,
-        "xera": null
+        "name": "Zebby Matthews",
+        "ra9": 4.04,
+        "fip": 4.67,
+        "xera": 3.0
       },
       "model": {
-        "p_home": 0.5304575587447775,
-        "p_away": 0.4695424412552225,
-        "er_home": 4.53,
-        "er_away": 4.4
+        "p_home": 0.5382003701644431,
+        "p_away": 0.4617996298355569,
+        "er_home": 4.66,
+        "er_away": 4.46
       },
       "park_factor": 100,
       "weather": {
         "applied": true,
-        "temp_f": 77.6,
+        "temp_f": 81.7,
         "wind_mph": 7.9,
-        "wind_dir": 43,
-        "carry": 0.07
+        "wind_dir": 82,
+        "carry": 0.68
       }
     },
     {
@@ -578,29 +578,29 @@
       },
       "away_sp": {
         "name": "TBD",
-        "ra9": 4.11,
+        "ra9": 4.12,
         "fip": null,
         "xera": null
       },
       "home_sp": {
         "name": "TBD",
-        "ra9": 4.11,
+        "ra9": 4.12,
         "fip": null,
         "xera": null
       },
       "model": {
-        "p_home": 0.4104425265398371,
-        "p_away": 0.589557473460163,
-        "er_home": 4.61,
-        "er_away": 5.69
+        "p_home": 0.414149640082356,
+        "p_away": 0.585850359917644,
+        "er_home": 4.58,
+        "er_away": 5.63
       },
       "park_factor": 112,
       "weather": {
         "applied": true,
-        "temp_f": 80.5,
-        "wind_mph": 21.8,
-        "wind_dir": 291,
-        "carry": 0.29
+        "temp_f": 75.4,
+        "wind_mph": 14.2,
+        "wind_dir": 292,
+        "carry": 0.31
       }
     },
     {
@@ -626,30 +626,30 @@
         "logo": "https://www.mlbstatic.com/team-logos/109.svg"
       },
       "away_sp": {
-        "name": "TBD",
-        "ra9": 4.11,
-        "fip": null,
-        "xera": null
+        "name": "Foster Griffin",
+        "ra9": 4.42,
+        "fip": 4.94,
+        "xera": 4.43
       },
       "home_sp": {
         "name": "TBD",
-        "ra9": 4.11,
+        "ra9": 4.12,
         "fip": null,
         "xera": null
       },
       "model": {
-        "p_home": 0.5116948031195871,
-        "p_away": 0.48830519688041285,
-        "er_home": 4.59,
-        "er_away": 4.66
+        "p_home": 0.5374895987034084,
+        "p_away": 0.4625104012965916,
+        "er_home": 4.81,
+        "er_away": 4.61
       },
       "park_factor": 103,
       "weather": {
         "applied": true,
-        "temp_f": 99.1,
-        "wind_mph": 18.7,
-        "wind_dir": 236,
-        "carry": -0.56
+        "temp_f": 99.3,
+        "wind_mph": 19.9,
+        "wind_dir": 235,
+        "carry": -0.57
       }
     },
     {
@@ -682,23 +682,23 @@
       },
       "home_sp": {
         "name": "Michael King",
-        "ra9": 4.01,
+        "ra9": 4.02,
         "fip": 3.89,
         "xera": 3.97
       },
       "model": {
-        "p_home": 0.5158584895639259,
-        "p_away": 0.4841415104360741,
-        "er_home": 3.46,
+        "p_home": 0.5168892390343527,
+        "p_away": 0.4831107609656473,
+        "er_home": 3.47,
         "er_away": 3.48
       },
       "park_factor": 96,
       "weather": {
         "applied": true,
-        "temp_f": 65.6,
-        "wind_mph": 7.0,
-        "wind_dir": 220,
-        "carry": -0.77
+        "temp_f": 65.3,
+        "wind_mph": 6.8,
+        "wind_dir": 229,
+        "carry": -0.66
       }
     },
     {
@@ -725,29 +725,29 @@
       },
       "away_sp": {
         "name": "TBD",
-        "ra9": 4.11,
+        "ra9": 4.12,
         "fip": null,
         "xera": null
       },
       "home_sp": {
         "name": "TBD",
-        "ra9": 4.11,
+        "ra9": 4.12,
         "fip": null,
         "xera": null
       },
       "model": {
-        "p_home": 0.6481156465655958,
-        "p_away": 0.35188435343440416,
-        "er_home": 5.05,
+        "p_home": 0.6500746637027319,
+        "p_away": 0.3499253362972681,
+        "er_home": 5.07,
         "er_away": 3.71
       },
       "park_factor": 99,
       "weather": {
         "applied": true,
-        "temp_f": 71.8,
-        "wind_mph": 8.7,
-        "wind_dir": 215,
-        "carry": -0.99
+        "temp_f": 71.3,
+        "wind_mph": 8.2,
+        "wind_dir": 206,
+        "carry": -1.0
       }
     }
   ]

@@ -1,24 +1,24 @@
 {
   "date": "2026-06-03",
   "season": 2026,
-  "generated_at": "2026-06-03T07:58:28.149611Z",
+  "generated_at": "2026-06-03T17:17:07.927396Z",
   "bankroll": 1000.0,
   "params": {
     "market_blend": 0.6,
-    "min_edge": 0.02,
+    "min_edge": 0.03,
     "kelly_fraction": 0.25,
     "max_stake_frac": 0.05
   },
   "league": {
     "woba": 0.3145,
-    "rg": 4.429,
-    "era": 4.108
+    "rg": 4.423,
+    "era": 4.115
   },
   "games": [
     {
       "gamePk": 822727,
       "gameTime": "2026-06-03T17:05:00Z",
-      "status": "Preview",
+      "status": "Live",
       "away": {
         "id": 146,
         "abbr": "MIA",
@@ -50,24 +50,24 @@
         "xera": 4.56
       },
       "model": {
-        "p_home": 0.527299781598349,
-        "p_away": 0.472700218401651,
-        "er_home": 4.7,
-        "er_away": 4.61
+        "p_home": 0.5178614578407582,
+        "p_away": 0.4821385421592418,
+        "er_home": 4.65,
+        "er_away": 4.65
       },
       "park_factor": 100,
       "weather": {
         "applied": true,
-        "temp_f": 81.2,
-        "wind_mph": 6.1,
-        "wind_dir": 350,
-        "carry": 0.79
+        "temp_f": 81.7,
+        "wind_mph": 5.8,
+        "wind_dir": 2,
+        "carry": 0.9
       }
     },
     {
       "gamePk": 822973,
       "gameTime": "2026-06-03T17:10:00Z",
-      "status": "Preview",
+      "status": "Live",
       "away": {
         "id": 116,
         "abbr": "DET",
@@ -88,29 +88,29 @@
       },
       "away_sp": {
         "name": "Troy Melton",
-        "ra9": 4.12,
+        "ra9": 4.13,
         "fip": 3.48,
         "xera": 4.9
       },
       "home_sp": {
         "name": "Nick Martinez",
-        "ra9": 3.91,
+        "ra9": 3.92,
         "fip": 3.33,
         "xera": 4.14
       },
       "model": {
-        "p_home": 0.5775963243011173,
-        "p_away": 0.4224036756988827,
-        "er_home": 4.92,
-        "er_away": 4.32
+        "p_home": 0.5622368437447229,
+        "p_away": 0.43776315625527706,
+        "er_home": 4.84,
+        "er_away": 4.39
       },
       "park_factor": 99,
       "weather": {
         "applied": true,
-        "temp_f": 82.7,
-        "wind_mph": 12.9,
-        "wind_dir": 60,
-        "carry": 1.0
+        "temp_f": 81.4,
+        "wind_mph": 13.4,
+        "wind_dir": 66,
+        "carry": 0.99
       }
     },
     {
@@ -137,7 +137,7 @@
       },
       "away_sp": {
         "name": "Erick Fedde",
-        "ra9": 4.77,
+        "ra9": 4.78,
         "fip": 6.46,
         "xera": 4.59
       },
@@ -148,18 +148,18 @@
         "xera": 3.76
       },
       "model": {
-        "p_home": 0.5438874005141124,
-        "p_away": 0.45611259948588756,
-        "er_home": 5.06,
-        "er_away": 4.8
+        "p_home": 0.5483274418419993,
+        "p_away": 0.45167255815800067,
+        "er_home": 5.02,
+        "er_away": 4.72
       },
       "park_factor": 100,
       "weather": {
         "applied": true,
-        "temp_f": 82.2,
-        "wind_mph": 9.6,
-        "wind_dir": 179,
-        "carry": 0.64
+        "temp_f": 82.9,
+        "wind_mph": 8.8,
+        "wind_dir": 189,
+        "carry": 0.5
       }
     },
     {
@@ -197,18 +197,18 @@
         "xera": 3.42
       },
       "model": {
-        "p_home": 0.5902915607101779,
-        "p_away": 0.40970843928982215,
-        "er_home": 3.95,
-        "er_away": 3.22
+        "p_home": 0.5953590282423874,
+        "p_away": 0.4046409717576126,
+        "er_home": 3.98,
+        "er_away": 3.2
       },
       "park_factor": 96,
       "weather": {
         "applied": true,
-        "temp_f": 60.3,
-        "wind_mph": 9.2,
-        "wind_dir": 229,
-        "carry": -1.0
+        "temp_f": 65.9,
+        "wind_mph": 12.0,
+        "wind_dir": 237,
+        "carry": -0.99
       }
     },
     {
@@ -246,18 +246,18 @@
         "xera": 2.91
       },
       "model": {
-        "p_home": 0.5878825000729098,
-        "p_away": 0.41211749992709024,
-        "er_home": 4.2,
-        "er_away": 3.49
+        "p_home": 0.5890142748257092,
+        "p_away": 0.4109857251742908,
+        "er_home": 4.06,
+        "er_away": 3.34
       },
       "park_factor": 102,
       "weather": {
         "applied": true,
-        "temp_f": 82.6,
-        "wind_mph": 4.2,
-        "wind_dir": 36,
-        "carry": 0.89
+        "temp_f": 82.5,
+        "wind_mph": 2.5,
+        "wind_dir": 180,
+        "carry": -0.99
       }
     },
     {
@@ -290,23 +290,23 @@
       },
       "home_sp": {
         "name": "Payton Tolle",
-        "ra9": 3.44,
+        "ra9": 3.45,
         "fip": 2.74,
         "xera": 2.21
       },
       "model": {
-        "p_home": 0.5984971152717159,
-        "p_away": 0.4015028847282841,
-        "er_home": 4.91,
-        "er_away": 4.09
+        "p_home": 0.5894231883941433,
+        "p_away": 0.4105768116058567,
+        "er_home": 4.66,
+        "er_away": 3.94
       },
       "park_factor": 104,
       "weather": {
         "applied": true,
-        "temp_f": 75.9,
-        "wind_mph": 7.4,
-        "wind_dir": 119,
-        "carry": 0.28
+        "temp_f": 75.7,
+        "wind_mph": 11.0,
+        "wind_dir": 163,
+        "carry": -0.47
       }
     },
     {
@@ -333,29 +333,29 @@
       },
       "away_sp": {
         "name": "Gavin Williams",
-        "ra9": 3.9,
+        "ra9": 3.91,
         "fip": 3.4,
         "xera": 4.08
       },
       "home_sp": {
         "name": "Gerrit Cole",
-        "ra9": 3.76,
+        "ra9": 3.77,
         "fip": 1.92,
         "xera": 2.19
       },
       "model": {
-        "p_home": 0.6053726541712492,
-        "p_away": 0.3946273458287508,
-        "er_home": 4.59,
-        "er_away": 3.7
+        "p_home": 0.5969659109648622,
+        "p_away": 0.4030340890351378,
+        "er_home": 4.54,
+        "er_away": 3.74
       },
       "park_factor": 100,
       "weather": {
         "applied": true,
-        "temp_f": 76.0,
-        "wind_mph": 9.1,
-        "wind_dir": 160,
-        "carry": 0.09
+        "temp_f": 75.9,
+        "wind_mph": 10.4,
+        "wind_dir": 165,
+        "carry": 0.0
       }
     },
     {
@@ -393,18 +393,18 @@
         "xera": 2.89
       },
       "model": {
-        "p_home": 0.5508096430535305,
-        "p_away": 0.44919035694646947,
-        "er_home": 4.85,
-        "er_away": 4.52
+        "p_home": 0.5517302082927891,
+        "p_away": 0.44826979170721093,
+        "er_home": 4.83,
+        "er_away": 4.49
       },
       "park_factor": 105,
       "weather": {
         "applied": true,
         "temp_f": 81.3,
-        "wind_mph": 6.5,
-        "wind_dir": 76,
-        "carry": 0.69
+        "wind_mph": 6.1,
+        "wind_dir": 144,
+        "carry": 0.93
       }
     },
     {
@@ -437,23 +437,23 @@
       },
       "home_sp": {
         "name": "Grant Holmes",
-        "ra9": 4.4,
+        "ra9": 4.41,
         "fip": 5.11,
         "xera": 4.31
       },
       "model": {
-        "p_home": 0.6056348278203028,
-        "p_away": 0.39436517217969724,
-        "er_home": 5.02,
+        "p_home": 0.6051634322253612,
+        "p_away": 0.3948365677746388,
+        "er_home": 5.01,
         "er_away": 4.12
       },
       "park_factor": 101,
       "weather": {
         "applied": true,
-        "temp_f": 76.2,
-        "wind_mph": 8.4,
-        "wind_dir": 74,
-        "carry": 0.33
+        "temp_f": 76.4,
+        "wind_mph": 9.3,
+        "wind_dir": 75,
+        "carry": 0.34
       }
     },
     {
@@ -486,23 +486,23 @@
       },
       "home_sp": {
         "name": "TBD",
-        "ra9": 4.11,
+        "ra9": 4.12,
         "fip": null,
         "xera": null
       },
       "model": {
-        "p_home": 0.5804247623736537,
-        "p_away": 0.4195752376263463,
-        "er_home": 4.5,
+        "p_home": 0.5867661753309503,
+        "p_away": 0.4132338246690497,
+        "er_home": 4.57,
         "er_away": 3.87
       },
       "park_factor": 99,
       "weather": {
         "applied": true,
-        "temp_f": 74.9,
-        "wind_mph": 7.5,
-        "wind_dir": 150,
-        "carry": 0.93
+        "temp_f": 75.0,
+        "wind_mph": 8.0,
+        "wind_dir": 153,
+        "carry": 0.91
       }
     },
     {
@@ -540,18 +540,18 @@
         "xera": 3.86
       },
       "model": {
-        "p_home": 0.48686327572799876,
-        "p_away": 0.5131367242720013,
-        "er_home": 3.93,
-        "er_away": 4.24
+        "p_home": 0.4879168142399989,
+        "p_away": 0.5120831857600011,
+        "er_home": 3.91,
+        "er_away": 4.21
       },
       "park_factor": 98,
       "weather": {
         "applied": true,
-        "temp_f": 80.9,
-        "wind_mph": 7.6,
-        "wind_dir": 161,
-        "carry": -0.16
+        "temp_f": 80.0,
+        "wind_mph": 6.3,
+        "wind_dir": 176,
+        "carry": -0.41
       }
     },
     {
@@ -584,23 +584,23 @@
       },
       "home_sp": {
         "name": "Colin Rea",
-        "ra9": 4.49,
+        "ra9": 4.5,
         "fip": 4.64,
         "xera": 5.13
       },
       "model": {
-        "p_home": 0.5152636254354488,
-        "p_away": 0.4847363745645512,
-        "er_home": 4.54,
-        "er_away": 4.56
+        "p_home": 0.5134661044037176,
+        "p_away": 0.48653389559628235,
+        "er_home": 4.47,
+        "er_away": 4.52
       },
       "park_factor": 100,
       "weather": {
         "applied": true,
-        "temp_f": 80.8,
+        "temp_f": 83.8,
         "wind_mph": 11.2,
-        "wind_dir": 212,
-        "carry": -1.0
+        "wind_dir": 226,
+        "carry": -0.99
       }
     },
     {
@@ -638,18 +638,18 @@
         "xera": 4.68
       },
       "model": {
-        "p_home": 0.4002795665889531,
-        "p_away": 0.5997204334110469,
-        "er_home": 3.85,
-        "er_away": 5.04
+        "p_home": 0.39322285569973964,
+        "p_away": 0.6067771443002603,
+        "er_home": 3.8,
+        "er_away": 5.06
       },
       "park_factor": 101,
       "weather": {
         "applied": true,
-        "temp_f": 80.0,
-        "wind_mph": 11.3,
-        "wind_dir": 106,
-        "carry": -0.54
+        "temp_f": 74.5,
+        "wind_mph": 13.5,
+        "wind_dir": 140,
+        "carry": -0.92
       }
     },
     {
@@ -687,18 +687,18 @@
         "xera": 3.3
       },
       "model": {
-        "p_home": 0.5961312290217584,
-        "p_away": 0.4038687709782416,
-        "er_home": 5.09,
-        "er_away": 4.3
+        "p_home": 0.5860316749646286,
+        "p_away": 0.4139683250353714,
+        "er_home": 5.08,
+        "er_away": 4.39
       },
       "park_factor": 101,
       "weather": {
         "applied": true,
-        "temp_f": 74.9,
-        "wind_mph": 9.7,
-        "wind_dir": 218,
-        "carry": -1.0
+        "temp_f": 67.1,
+        "wind_mph": 7.4,
+        "wind_dir": 215,
+        "carry": -0.99
       }
     },
     {
@@ -725,7 +725,7 @@
       },
       "away_sp": {
         "name": "Shohei Ohtani",
-        "ra9": 3.32,
+        "ra9": 3.33,
         "fip": 2.55,
         "xera": 2.39
       },
@@ -736,18 +736,18 @@
         "xera": 5.2
       },
       "model": {
-        "p_home": 0.32447777565427915,
-        "p_away": 0.6755222243457208,
-        "er_home": 3.5,
-        "er_away": 5.5
+        "p_home": 0.3256379971148305,
+        "p_away": 0.6743620028851696,
+        "er_home": 3.53,
+        "er_away": 5.51
       },
       "park_factor": 103,
       "weather": {
         "applied": true,
-        "temp_f": 104.3,
-        "wind_mph": 14.5,
-        "wind_dir": 262,
-        "carry": -0.14
+        "temp_f": 100.9,
+        "wind_mph": 9.2,
+        "wind_dir": 271,
+        "carry": 0.02
       }
     }
   ]

@@ -30,7 +30,7 @@ PARAMS = {
     "hfa_runs": 0.18,          # home-field advantage in runs
     "margin_sigma": 4.0,       # SD of single-game run margin (win-prob mapping)
     "market_blend": 0.60,      # weight on model vs Pinnacle no-vig in final prob
-    "min_edge": 0.02,          # minimum edge vs Pinnacle to flag a bet
+    "min_edge": 0.03,          # minimum edge vs Pinnacle to flag a bet (backtest sweet spot)
     "kelly_fraction": 0.25,    # quarter Kelly
     "max_stake_frac": 0.05,    # cap any single bet at 5% of bankroll
     "wx_temp_ref": 70.0,       # neutral temperature (F)
