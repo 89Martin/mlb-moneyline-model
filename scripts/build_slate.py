@@ -1,13 +1,14 @@
 """
-Build today's slate: pull the day's games + probable starters, run the model,
-and write web/data/slate.json for the Bet Card page to read.
+Build the slate for today + the next few days: pull each day's games + probable
+starters, run the model, and write web/data/slate-YYYY-MM-DD.json plus an
+index.json the Bet Card page uses for its date picker.
 
 Odds are NOT included -- the user enters best + Pinnacle in the browser, and the
 page does the de-vig / blend / edge / Kelly math client-side using the params
 embedded here (so it matches the engine exactly and updates live).
 
 Usage:
-    python scripts/build_slate.py [--date YYYY-MM-DD] [--season YYYY]
+    python scripts/build_slate.py [--date YYYY-MM-DD] [--season YYYY] [--days N]
 """
 
 import argparse
@@ -21,8 +22,8 @@ import warnings; warnings.filterwarnings("ignore")
 
 from engine import data, model, predict, teams
 
-OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                   "web", "data", "slate.json")
+DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                        "web", "data")
 
 PARAM_KEYS = ["market_blend", "min_edge", "kelly_fraction", "max_stake_frac"]
 
@@ -40,21 +41,9 @@ def team_card(tid):
     return {k: t[k] for k in ("id", "abbr", "name", "short", "primary", "secondary", "logo")}
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--date", default=None)
-    ap.add_argument("--season", type=int, default=None)
-    ap.add_argument("--bankroll", type=float, default=1000.0)
-    args = ap.parse_args()
-
-    today = dt.date.today() if not args.date else dt.date.fromisoformat(args.date)
-    date_str = today.isoformat()
-    season = args.season or pick_season(today)
-
-    print(f"Building slate for {date_str} (ratings season {season})...", flush=True)
-    bundle = predict.load_bundle(season)
+def build_slate(date_str, season, bundle, bankroll, generated_at):
+    """Build one day's slate dict."""
     games_raw = data.fetch_schedule(date_str)
-
     cards = []
     for g in games_raw:
         mp = predict.model_win_probs(g, bundle, use_weather=True)
@@ -76,12 +65,11 @@ def main():
             "park_factor": d["park_factor"],
             "weather": d["weather"],
         })
-
-    slate = {
+    return {
         "date": date_str,
         "season": season,
-        "generated_at": dt.datetime.utcnow().isoformat() + "Z",
-        "bankroll": args.bankroll,
+        "generated_at": generated_at,
+        "bankroll": bankroll,
         "params": {k: model.PARAMS[k] for k in PARAM_KEYS},
         "league": {"woba": bundle["hitting"]["lg_woba"],
                    "rg": bundle["hitting"]["lg_rg"],
@@ -89,10 +77,42 @@ def main():
         "games": cards,
     }
 
-    os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(slate, f, indent=2)
-    print(f"Wrote {len(cards)} games -> {OUT}", flush=True)
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--date", default=None, help="start date (default today)")
+    ap.add_argument("--season", type=int, default=None)
+    ap.add_argument("--bankroll", type=float, default=1000.0)
+    ap.add_argument("--days", type=int, default=3, help="how many days to build, starting today")
+    args = ap.parse_args()
+
+    start = dt.date.today() if not args.date else dt.date.fromisoformat(args.date)
+    season = args.season or pick_season(start)
+    generated_at = dt.datetime.utcnow().isoformat() + "Z"
+
+    print(f"Loading {season} ratings bundle...", flush=True)
+    bundle = predict.load_bundle(season)
+    os.makedirs(DATA_DIR, exist_ok=True)
+
+    built = []
+    for i in range(max(args.days, 1)):
+        date_str = (start + dt.timedelta(days=i)).isoformat()
+        slate = build_slate(date_str, season, bundle, args.bankroll, generated_at)
+        path = os.path.join(DATA_DIR, f"slate-{date_str}.json")
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(slate, f, indent=2)
+        built.append({"date": date_str, "games": len(slate["games"])})
+        print(f"  {date_str}: {len(slate['games'])} games", flush=True)
+
+    index = {
+        "generated_at": generated_at,
+        "today": start.isoformat(),
+        "season": season,
+        "dates": built,
+    }
+    with open(os.path.join(DATA_DIR, "index.json"), "w", encoding="utf-8") as f:
+        json.dump(index, f, indent=2)
+    print(f"Wrote index.json ({len(built)} days) -> {DATA_DIR}", flush=True)
 
 
 if __name__ == "__main__":

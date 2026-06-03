@@ -3,7 +3,8 @@
    (de-vig Pinnacle -> blend with model -> edge -> quarter-Kelly) runs here so it
    updates live as you type, using the same params the Python engine used. */
 
-const state = { slate: null, params: null, bankroll: 1000, date: null };
+const state = { slate: null, params: null, bankroll: 1000, date: null,
+                index: null, kellyFraction: 0.25 };
 
 /* ---------- odds math (mirrors engine/model.py) ---------- */
 const americanToProb = o => (o == null || (o > -100 && o < 100)) ? null : (o > 0 ? 100 / (o + 100) : (-o) / (-o + 100));
@@ -111,7 +112,8 @@ function onOddsChange(game, root){
 }
 
 function recompute(game, root){
-  const P = state.params, m = game.model, BR = state.bankroll;
+  const P = Object.assign({}, state.params, {kelly_fraction: state.kellyFraction});
+  const m = game.model, BR = state.bankroll;
   const aBest = parseOdds(root.querySelector(".away-best").value);
   const aPin  = parseOdds(root.querySelector(".away-pin").value);
   const hBest = parseOdds(root.querySelector(".home-best").value);
@@ -168,8 +170,52 @@ function recompute(game, root){
   }
 }
 
+const KELLY_LABEL = {"1":"Full", "0.5":"½", "0.25":"¼", "0.125":"⅛"};
+
+async function loadSlate(dateStr){
+  const wrap = document.getElementById("cards");
+  wrap.innerHTML = `<div class="empty">Loading ${dateStr}…</div>`;
+  try {
+    const res = await fetch(`data/slate-${dateStr}.json?` + Date.now());
+    if(!res.ok) throw new Error(res.status);
+    state.slate = await res.json();
+  } catch(e){
+    wrap.innerHTML = `<div class="empty">Couldn't load the slate for ${dateStr}.<br>${e}</div>`;
+    return;
+  }
+  state.params = state.slate.params;
+  state.date = state.slate.date;
+  document.getElementById("date-select").value = dateStr;
+  renderHeader();
+  renderAll();
+}
+
+function renderHeader(){
+  const d = new Date(state.date + "T12:00:00");
+  const isToday = state.index && state.date === state.index.today;
+  document.getElementById("slate-date").textContent =
+    (isToday ? "Today · " : "") +
+    d.toLocaleDateString([], {weekday:"long", month:"long", day:"numeric", year:"numeric"});
+  const gen = new Date(state.slate.generated_at);
+  document.getElementById("meta").innerHTML =
+    `${state.slate.games.length} games · ratings ${state.slate.season}<br>updated ${gen.toLocaleString()}`;
+  document.getElementById("footnote").innerHTML =
+    `Model blends with Pinnacle no-vig (${Math.round(state.params.market_blend*100)}/${Math.round((1-state.params.market_blend)*100)}) ·
+     bets flagged at ≥ ${(state.params.min_edge*100).toFixed(0)}% edge ·
+     ${KELLY_LABEL[String(state.kellyFraction)] || state.kellyFraction+"×"}-Kelly capped ${(state.params.max_stake_frac*100).toFixed(0)}% ·
+     entries saved on this device.`;
+}
+
+function stepDate(delta){
+  const dates = state.index.dates.map(x => x.date);
+  const i = dates.indexOf(state.date);
+  const j = i + delta;
+  if(j >= 0 && j < dates.length) loadSlate(dates[j]);
+}
+
 /* ---------- boot ---------- */
 async function init(){
+  // bankroll
   const brInput = document.getElementById("bankroll");
   state.bankroll = loadBankroll();
   brInput.value = state.bankroll;
@@ -179,37 +225,51 @@ async function init(){
     renderAll();
   });
 
+  // kelly fraction
+  const kSaved = parseFloat(localStorage.getItem("mlb_kelly"));
+  state.kellyFraction = isNaN(kSaved) ? 0.25 : kSaved;
+  const kSel = document.getElementById("kelly-select");
+  kSel.value = String(state.kellyFraction);
+  kSel.addEventListener("change", () => {
+    state.kellyFraction = parseFloat(kSel.value);
+    localStorage.setItem("mlb_kelly", state.kellyFraction);
+    renderHeader(); renderAll();
+  });
+
+  // index (available dates) + date picker
   try {
-    const res = await fetch("data/slate.json?" + Date.now());
-    state.slate = await res.json();
+    const res = await fetch("data/index.json?" + Date.now());
+    state.index = await res.json();
   } catch(e){
     document.getElementById("cards").innerHTML =
-      `<div class="empty">Couldn't load today's slate.<br>${e}</div>`;
+      `<div class="empty">Couldn't load the schedule index.<br>${e}</div>`;
     return;
   }
-  state.params = state.slate.params;
-  state.date = state.slate.date;
+  const dSel = document.getElementById("date-select");
+  dSel.innerHTML = "";
+  for(const d of state.index.dates){
+    const o = document.createElement("option");
+    const dd = new Date(d.date + "T12:00:00");
+    o.value = d.date;
+    o.textContent = (d.date === state.index.today ? "Today · " : "") +
+      dd.toLocaleDateString([], {weekday:"short", month:"short", day:"numeric"}) +
+      `  (${d.games})`;
+    dSel.appendChild(o);
+  }
+  dSel.addEventListener("change", () => loadSlate(dSel.value));
+  document.getElementById("date-prev").addEventListener("click", () => stepDate(-1));
+  document.getElementById("date-next").addEventListener("click", () => stepDate(1));
 
-  const d = new Date(state.slate.date + "T12:00:00");
-  document.getElementById("slate-date").textContent =
-    d.toLocaleDateString([], {weekday:"long", month:"long", day:"numeric", year:"numeric"});
-  const gen = new Date(state.slate.generated_at);
-  document.getElementById("meta").innerHTML =
-    `${state.slate.games.length} games · ratings ${state.slate.season}<br>updated ${gen.toLocaleString()}`;
-  document.getElementById("footnote").innerHTML =
-    `Model blends with Pinnacle no-vig (${Math.round(state.params.market_blend*100)}/${Math.round((1-state.params.market_blend)*100)}) ·
-     bets flagged at ≥ ${(state.params.min_edge*100).toFixed(0)}% edge ·
-     ¼-Kelly capped ${(state.params.max_stake_frac*100).toFixed(0)}% · entries saved on this device.`;
-
-  renderAll();
+  await loadSlate(state.index.today);
 }
 
 function renderAll(){
+  if(!state.slate) return;
   const wrap = document.getElementById("cards");
   wrap.innerHTML = "";
   const saved = loadOdds();
   if(!state.slate.games.length){
-    wrap.innerHTML = `<div class="empty">No games scheduled today.</div>`; return;
+    wrap.innerHTML = `<div class="empty">No games scheduled for this date.</div>`; return;
   }
   for(const g of state.slate.games) wrap.appendChild(buildCard(g, saved[g.gamePk]));
 }
