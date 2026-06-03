@@ -36,6 +36,9 @@ body{
 .picker:focus{outline:none;border-color:var(--accent)}
 .kelly{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mut);
   text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.kelly[hidden]{display:none}              /* override .kelly's display:flex when hidden */
+.flatunit input{width:64px;background:var(--card2);border:1px solid var(--line);
+  color:var(--txt);border-radius:10px;padding:8px 8px;font-size:14px;font-weight:700;text-align:right}
 .bankroll{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mut);
   text-transform:uppercase;letter-spacing:.06em;font-weight:600}
 .bankroll .dollar{color:var(--mut);margin-left:6px}

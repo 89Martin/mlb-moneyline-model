@@ -4,7 +4,8 @@
    updates live as you type, using the same params the Python engine used. */
 
 const state = { slate: null, params: null, bankroll: 1000, date: null,
-                index: null, kellyFraction: 0.25 };
+                index: null, kellyFraction: 0.25, stakeMode: "kelly",
+                flatUnit: 20, minEdge: 0.03 };
 
 /* ---------- odds math (mirrors engine/model.py) ---------- */
 const americanToProb = o => (o == null || (o > -100 && o < 100)) ? null : (o > 0 ? 100 / (o + 100) : (-o) / (-o + 100));
@@ -140,8 +141,14 @@ function recompute(game, root){
       el.textContent = (s.edge >= 0 ? "+" : "") + (s.edge * 100).toFixed(1) + "%";
       el.classList.add(s.edge > 0 ? "pos" : "neg");
     }
-    if(s.edge != null && s.edge >= P.min_edge && s.best != null){
-      const [stake, frac] = kellyStake(s.p, s.best, BR, P);
+    if(s.edge != null && s.edge >= state.minEdge && s.best != null){
+      let stake, frac;
+      if(state.stakeMode === "flat"){
+        stake = Math.min(state.flatUnit, BR);   // fixed unit per qualifying play
+        frac = BR > 0 ? stake / BR : 0;
+      } else {
+        [stake, frac] = kellyStake(s.p, s.best, BR, P);
+      }
       if(stake > 0 && (!bestPlay || s.edge > bestPlay.edge))
         bestPlay = {side:s, stake, frac};
     }
@@ -163,7 +170,7 @@ function recompute(game, root){
     const fairA = probToAmerican(pAway), fairH = probToAmerican(pHome);
     const haveAnyPin = [aPin, hPin].some(x => x != null);
     rec.innerHTML = haveAnyPin
-      ? `<span>No qualifying edge (need ≥ ${(P.min_edge*100).toFixed(0)}% vs Pinnacle).
+      ? `<span>No qualifying edge (need ≥ ${(state.minEdge*100).toFixed(0)}% vs Pinnacle).
          Fair: ${game.away.abbr} ${fmtOdds(fairA)} / ${game.home.abbr} ${fmtOdds(fairH)}</span>`
       : `<span>Fair line: ${game.away.abbr} ${fmtOdds(fairA)} / ${game.home.abbr} ${fmtOdds(fairH)}.
          Enter both Pinnacle prices for an edge.</span>`;
@@ -199,11 +206,13 @@ function renderHeader(){
   const gen = new Date(state.slate.generated_at);
   document.getElementById("meta").innerHTML =
     `${state.slate.games.length} games · ratings ${state.slate.season}<br>updated ${gen.toLocaleString()}`;
+  const stakeDesc = state.stakeMode === "flat"
+    ? `flat $${state.flatUnit}/play`
+    : `${KELLY_LABEL[String(state.kellyFraction)] || state.kellyFraction+"×"}-Kelly capped ${(state.params.max_stake_frac*100).toFixed(0)}%`;
   document.getElementById("footnote").innerHTML =
     `Model blends with Pinnacle no-vig (${Math.round(state.params.market_blend*100)}/${Math.round((1-state.params.market_blend)*100)}) ·
-     bets flagged at ≥ ${(state.params.min_edge*100).toFixed(0)}% edge ·
-     ${KELLY_LABEL[String(state.kellyFraction)] || state.kellyFraction+"×"}-Kelly capped ${(state.params.max_stake_frac*100).toFixed(0)}% ·
-     entries saved on this device.`;
+     bets flagged at ≥ ${(state.minEdge*100).toFixed(0)}% edge · ${stakeDesc} ·
+     backtest sweet spot ≈ 3% edge (~44% win, underdog-heavy) · entries saved on this device.`;
 }
 
 function stepDate(delta){
@@ -225,14 +234,40 @@ async function init(){
     renderAll();
   });
 
-  // kelly fraction
-  const kSaved = parseFloat(localStorage.getItem("mlb_kelly"));
-  state.kellyFraction = isNaN(kSaved) ? 0.25 : kSaved;
-  const kSel = document.getElementById("kelly-select");
-  kSel.value = String(state.kellyFraction);
-  kSel.addEventListener("change", () => {
-    state.kellyFraction = parseFloat(kSel.value);
-    localStorage.setItem("mlb_kelly", state.kellyFraction);
+  // staking mode (Kelly fraction or flat units) + flat unit size
+  const flatWrap = document.getElementById("flatunit-wrap");
+  const flatInput = document.getElementById("flat-unit");
+  const sSel = document.getElementById("stake-select");
+  const savedStake = localStorage.getItem("mlb_stake") || "0.25";
+  const fSaved = parseFloat(localStorage.getItem("mlb_flat_unit"));
+  state.flatUnit = isNaN(fSaved) ? 20 : fSaved;
+  flatInput.value = state.flatUnit;
+
+  function applyStake(val){
+    if(val === "flat"){ state.stakeMode = "flat"; flatWrap.hidden = false; }
+    else { state.stakeMode = "kelly"; state.kellyFraction = parseFloat(val); flatWrap.hidden = true; }
+  }
+  sSel.value = savedStake;
+  applyStake(savedStake);
+  sSel.addEventListener("change", () => {
+    localStorage.setItem("mlb_stake", sSel.value);
+    applyStake(sSel.value);
+    renderHeader(); renderAll();
+  });
+  flatInput.addEventListener("input", () => {
+    const v = parseFloat(flatInput.value); state.flatUnit = isNaN(v) ? 0 : v;
+    localStorage.setItem("mlb_flat_unit", state.flatUnit);
+    renderHeader(); renderAll();
+  });
+
+  // edge target (min edge to flag a bet) — default 3% per backtest
+  const eSel = document.getElementById("edge-select");
+  const eSaved = parseFloat(localStorage.getItem("mlb_minedge"));
+  state.minEdge = isNaN(eSaved) ? 0.03 : eSaved;
+  eSel.value = String(state.minEdge);
+  eSel.addEventListener("change", () => {
+    state.minEdge = parseFloat(eSel.value);
+    localStorage.setItem("mlb_minedge", state.minEdge);
     renderHeader(); renderAll();
   });
 
