@@ -5,7 +5,7 @@
 
 const state = { slate: null, params: null, bankroll: 1000, date: null,
                 index: null, kellyFraction: 0.25, stakeMode: "kelly",
-                flatUnit: 20, minEdge: 0.03 };
+                flatUnit: 20, minEdge: 0.03, greenOnly: false };
 
 /* ---------- odds math (mirrors engine/model.py) ---------- */
 const americanToProb = o => (o == null || (o > -100 && o < 100)) ? null : (o > 0 ? 100 / (o + 100) : (-o) / (-o + 100));
@@ -109,7 +109,29 @@ function onOddsChange(game, root){
   ["away-best","away-pin","home-best","home-pin"].forEach(f => { o[f] = root.querySelector("." + f).value; });
   all[game.gamePk] = o;
   saveOdds(all);
-  recompute(game, root);
+  recompute(game, root);          // updates this card's score + its own visibility
+  refreshEmptyState();            // a card may have just (un)qualified for Green only
+}
+
+function applyGreenFilter(){
+  for(const c of document.querySelectorAll(".card"))
+    c.style.display = (!state.greenOnly || c.dataset.scoreColor === "green") ? "" : "none";
+  refreshEmptyState();
+}
+
+function refreshEmptyState(){
+  const visible = [...document.querySelectorAll(".card")].filter(c => c.style.display !== "none").length;
+  let msg = document.getElementById("filter-empty");
+  if(state.greenOnly && visible === 0){
+    if(!msg){
+      msg = document.createElement("div");
+      msg.id = "filter-empty"; msg.className = "empty";
+      document.getElementById("cards").appendChild(msg);
+    }
+    msg.textContent = "No green-score plays yet. Enter odds to grade games, or turn off “Green only”.";
+  } else if(msg){
+    msg.remove();
+  }
 }
 
 /* Bet Score 0-100: edge-driven, with a confidence haircut when the edge is
@@ -195,9 +217,13 @@ function recompute(game, root){
     badge.innerHTML = `<span class="sclabel">Bet score</span><span class="scnum">${sc}</span>`;
     badge.title = `${sc}/100 · ${basis === "sharp" ? "edge vs Pinnacle (sharp)" : "model edge vs price (no sharp line)"}` +
                   `${tbd ? " · starter TBD" : ""}`;
+    root.dataset.scoreColor = scoreColor(sc);
   } else {
     badge.hidden = true;
+    root.dataset.scoreColor = "none";
   }
+  // honor the "Green only" filter for this card
+  root.style.display = (!state.greenOnly || root.dataset.scoreColor === "green") ? "" : "none";
 
   const rec = root.querySelector(".rec");
   const vsLabel = basis === "sharp" ? "vs Pinnacle" : "vs price";
@@ -323,6 +349,16 @@ async function init(){
     renderHeader(); renderAll();
   });
 
+  // "Green only" filter — show only cards with a green Bet Score
+  const gChk = document.getElementById("green-only");
+  state.greenOnly = localStorage.getItem("mlb_greenonly") === "1";
+  gChk.checked = state.greenOnly;
+  gChk.addEventListener("change", () => {
+    state.greenOnly = gChk.checked;
+    localStorage.setItem("mlb_greenonly", state.greenOnly ? "1" : "0");
+    applyGreenFilter();
+  });
+
   // index (available dates) + date picker
   try {
     const res = await fetch("data/index.json?" + Date.now());
@@ -371,6 +407,7 @@ function renderAll(){
     wrap.innerHTML = `<div class="empty">No games scheduled for this date.</div>`; return;
   }
   for(const g of state.slate.games) wrap.appendChild(buildCard(g, saved[g.gamePk]));
+  refreshEmptyState();
 }
 
 init();
