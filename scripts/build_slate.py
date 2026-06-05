@@ -25,7 +25,11 @@ from engine import data, model, predict, teams
 DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                         "web", "data")
 
-PARAM_KEYS = ["market_blend", "min_edge", "kelly_fraction", "max_stake_frac"]
+# params the client needs: odds/staking knobs + the win-prob recompute knobs
+# (so the page can recalculate a matchup when a starter is overridden)
+PARAM_KEYS = ["market_blend", "min_edge", "kelly_fraction", "max_stake_frac",
+              "off_exponent", "hfa_runs", "margin_sigma",
+              "sp_innings", "bp_innings", "bullpen_adj"]
 
 
 def pick_season(today):
@@ -64,6 +68,15 @@ def build_slate(date_str, season, bundle, bankroll, generated_at):
                       "er_home": mp["er_home"], "er_away": mp["er_away"]},
             "park_factor": d["park_factor"],
             "weather": d["weather"],
+            # raw inputs so the client can recompute win prob on a starter swap
+            "inputs": {
+                "home_id": g["home_id"], "away_id": g["away_id"],
+                "home_sp_id": g.get("home_sp_id"), "away_sp_id": g.get("away_sp_id"),
+                "home_sp_ra9": d["home_sp_ra9"], "away_sp_ra9": d["away_sp_ra9"],
+                "home_woba": d["home_woba"], "away_woba": d["away_woba"],
+                "home_bp_era": d["home_bp_era"], "away_bp_era": d["away_bp_era"],
+                "park_factor": d["park_factor"], "wx_mult": d["wx_mult"],
+            },
         })
     return {
         "date": date_str,
@@ -76,6 +89,31 @@ def build_slate(date_str, season, bundle, bankroll, generated_at):
                    "era": bundle["pitching"]["lg_era"]},
         "games": cards,
     }
+
+
+def build_pitcher_pool(season, bundle):
+    """Every pitcher -> {name, team, rating} for the client override picker.
+    Rating (RA9) uses the same blend/regression as the engine's starters."""
+    lg_era = bundle["pitching"]["lg_era"]
+    savant = bundle["savant_pit"]
+    pool = {}
+    for p in data.fetch_pitcher_pool(season):
+        pid = p.get("id")
+        if not pid or p.get("ip", 0) <= 0:
+            continue
+        ra9, det = model.starter_ra9(p, savant.get(str(pid)), lg_era)
+        t = teams.team(p.get("team_id"))
+        pool[str(pid)] = {
+            "name": p.get("name"),
+            "abbr": t["abbr"] if t else "",
+            "team_id": p.get("team_id"),
+            "ra9": round(ra9, 2),
+            "fip": det.get("fip"),
+            "xera": det.get("xera"),
+            "ip": round(p.get("ip", 0), 1),
+            "gs": p.get("gs", 0),
+        }
+    return pool
 
 
 def main():
@@ -93,6 +131,17 @@ def main():
     print(f"Loading {season} ratings bundle...", flush=True)
     bundle = predict.load_bundle(season)
     os.makedirs(DATA_DIR, exist_ok=True)
+
+    # clear stale per-date slate files from earlier builds
+    import glob
+    keep = {(start + dt.timedelta(days=i)).isoformat() for i in range(max(args.days, 1))}
+    for f in glob.glob(os.path.join(DATA_DIR, "slate-*.json")):
+        d = os.path.basename(f)[6:16]
+        if d not in keep:
+            try:
+                os.remove(f)
+            except OSError:
+                pass
 
     built = []
     for i in range(max(args.days, 1)):
@@ -113,6 +162,12 @@ def main():
     with open(os.path.join(DATA_DIR, "index.json"), "w", encoding="utf-8") as f:
         json.dump(index, f, indent=2)
     print(f"Wrote index.json ({len(built)} days) -> {DATA_DIR}", flush=True)
+
+    # pitcher pool for the client's manual-starter override
+    pool = build_pitcher_pool(season, bundle)
+    with open(os.path.join(DATA_DIR, "pitchers.json"), "w", encoding="utf-8") as f:
+        json.dump(pool, f)
+    print(f"Wrote pitchers.json ({len(pool)} pitchers)", flush=True)
 
 
 if __name__ == "__main__":

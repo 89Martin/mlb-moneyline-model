@@ -1,0 +1,970 @@
+{
+  "date": "2026-06-07",
+  "season": 2026,
+  "generated_at": "2026-06-05T17:15:03.640842Z",
+  "bankroll": 1000.0,
+  "params": {
+    "market_blend": 0.6,
+    "min_edge": 0.03,
+    "kelly_fraction": 0.25,
+    "max_stake_frac": 0.05,
+    "off_exponent": 1.5,
+    "hfa_runs": 0.18,
+    "margin_sigma": 4.0,
+    "sp_innings": 5.5,
+    "bp_innings": 3.5,
+    "bullpen_adj": 0.97
+  },
+  "league": {
+    "woba": 0.3149,
+    "rg": 4.436,
+    "era": 4.128
+  },
+  "games": [
+    {
+      "gamePk": 824916,
+      "gameTime": "2026-06-07T17:35:00Z",
+      "status": "Preview",
+      "away": {
+        "id": 134,
+        "abbr": "PIT",
+        "name": "Pittsburgh Pirates",
+        "short": "Pirates",
+        "primary": "#FDB827",
+        "secondary": "#27251F",
+        "logo": "https://www.mlbstatic.com/team-logos/134.svg"
+      },
+      "home": {
+        "id": 144,
+        "abbr": "ATL",
+        "name": "Atlanta Braves",
+        "short": "Braves",
+        "primary": "#CE1141",
+        "secondary": "#13274F",
+        "logo": "https://www.mlbstatic.com/team-logos/144.svg"
+      },
+      "away_sp": {
+        "name": "Bubba Chandler",
+        "ra9": 4.44,
+        "fip": 5.1,
+        "xera": 4.45
+      },
+      "home_sp": {
+        "name": "Bryce Elder",
+        "ra9": 3.62,
+        "fip": 3.39,
+        "xera": 3.06
+      },
+      "model": {
+        "p_home": 0.6117526627461174,
+        "p_away": 0.3882473372538826,
+        "er_home": 4.9,
+        "er_away": 3.95
+      },
+      "park_factor": 101,
+      "weather": {
+        "applied": true,
+        "temp_f": 79.3,
+        "wind_mph": 3.2,
+        "wind_dir": 321,
+        "carry": -1.0
+      },
+      "inputs": {
+        "home_id": 144,
+        "away_id": 134,
+        "home_sp_id": 693821,
+        "away_sp_id": 696149,
+        "home_sp_ra9": 3.618,
+        "away_sp_ra9": 4.443,
+        "home_woba": 0.3315,
+        "away_woba": 0.3299,
+        "home_bp_era": 3.22,
+        "away_bp_era": 4.0,
+        "park_factor": 101,
+        "wx_mult": 0.9904
+      }
+    },
+    {
+      "gamePk": 823453,
+      "gameTime": "2026-06-07T17:35:00Z",
+      "status": "Preview",
+      "away": {
+        "id": 145,
+        "abbr": "CWS",
+        "name": "Chicago White Sox",
+        "short": "White Sox",
+        "primary": "#27251F",
+        "secondary": "#C4CED4",
+        "logo": "https://www.mlbstatic.com/team-logos/145.svg"
+      },
+      "home": {
+        "id": 143,
+        "abbr": "PHI",
+        "name": "Philadelphia Phillies",
+        "short": "Phillies",
+        "primary": "#E81828",
+        "secondary": "#002D72",
+        "logo": "https://www.mlbstatic.com/team-logos/143.svg"
+      },
+      "away_sp": {
+        "name": "David Sandlin",
+        "ra9": 4.21,
+        "fip": 5.35,
+        "xera": 4.05
+      },
+      "home_sp": {
+        "name": "Aaron Nola",
+        "ra9": 4.21,
+        "fip": 4.28,
+        "xera": 4.31
+      },
+      "model": {
+        "p_home": 0.4727984761487823,
+        "p_away": 0.5272015238512178,
+        "er_home": 4.57,
+        "er_away": 5.03
+      },
+      "park_factor": 102,
+      "weather": {
+        "applied": true,
+        "temp_f": 84.9,
+        "wind_mph": 11.5,
+        "wind_dir": 351,
+        "carry": 0.95
+      },
+      "inputs": {
+        "home_id": 143,
+        "away_id": 145,
+        "home_sp_id": 605400,
+        "away_sp_id": 689818,
+        "home_sp_ra9": 4.212,
+        "away_sp_ra9": 4.21,
+        "home_woba": 0.2996,
+        "away_woba": 0.3243,
+        "home_bp_era": 3.98,
+        "away_bp_era": 4.25,
+        "park_factor": 102,
+        "wx_mult": 1.0767
+      }
+    },
+    {
+      "gamePk": 823537,
+      "gameTime": "2026-06-07T17:35:00Z",
+      "status": "Preview",
+      "away": {
+        "id": 111,
+        "abbr": "BOS",
+        "name": "Boston Red Sox",
+        "short": "Red Sox",
+        "primary": "#BD3039",
+        "secondary": "#0C2340",
+        "logo": "https://www.mlbstatic.com/team-logos/111.svg"
+      },
+      "home": {
+        "id": 147,
+        "abbr": "NYY",
+        "name": "New York Yankees",
+        "short": "Yankees",
+        "primary": "#0C2340",
+        "secondary": "#C4CED4",
+        "logo": "https://www.mlbstatic.com/team-logos/147.svg"
+      },
+      "away_sp": {
+        "name": "Connelly Early",
+        "ra9": 4.41,
+        "fip": 4.68,
+        "xera": 4.64
+      },
+      "home_sp": {
+        "name": "Cam Schlittler",
+        "ra9": 3.18,
+        "fip": 2.18,
+        "xera": 2.67
+      },
+      "model": {
+        "p_home": 0.6655408813094382,
+        "p_away": 0.3344591186905618,
+        "er_home": 4.9,
+        "er_away": 3.37
+      },
+      "park_factor": 100,
+      "weather": {
+        "applied": true,
+        "temp_f": 79.8,
+        "wind_mph": 14.8,
+        "wind_dir": 345,
+        "carry": 0.0
+      },
+      "inputs": {
+        "home_id": 147,
+        "away_id": 111,
+        "home_sp_id": 693645,
+        "away_sp_id": 813349,
+        "home_sp_ra9": 3.175,
+        "away_sp_ra9": 4.406,
+        "home_woba": 0.3339,
+        "away_woba": 0.3105,
+        "home_bp_era": 3.28,
+        "away_bp_era": 3.85,
+        "park_factor": 100,
+        "wx_mult": 1.0069
+      }
+    },
+    {
+      "gamePk": 822807,
+      "gameTime": "2026-06-07T17:37:00Z",
+      "status": "Preview",
+      "away": {
+        "id": 110,
+        "abbr": "BAL",
+        "name": "Baltimore Orioles",
+        "short": "Orioles",
+        "primary": "#DF4601",
+        "secondary": "#000000",
+        "logo": "https://www.mlbstatic.com/team-logos/110.svg"
+      },
+      "home": {
+        "id": 141,
+        "abbr": "TOR",
+        "name": "Toronto Blue Jays",
+        "short": "Blue Jays",
+        "primary": "#134A8E",
+        "secondary": "#1D2D5C",
+        "logo": "https://www.mlbstatic.com/team-logos/141.svg"
+      },
+      "away_sp": {
+        "name": "Shane Baz",
+        "ra9": 4.11,
+        "fip": 3.97,
+        "xera": 4.22
+      },
+      "home_sp": {
+        "name": "Kevin Gausman",
+        "ra9": 3.59,
+        "fip": 2.99,
+        "xera": 3.34
+      },
+      "model": {
+        "p_home": 0.5568725897939689,
+        "p_away": 0.4431274102060311,
+        "er_home": 4.43,
+        "er_away": 4.04
+      },
+      "park_factor": 102,
+      "weather": {
+        "applied": true,
+        "temp_f": 68.4,
+        "wind_mph": 7.4,
+        "wind_dir": 201,
+        "carry": -0.81
+      },
+      "inputs": {
+        "home_id": 141,
+        "away_id": 110,
+        "home_sp_id": 592332,
+        "away_sp_id": 669358,
+        "home_sp_ra9": 3.593,
+        "away_sp_ra9": 4.109,
+        "home_woba": 0.3069,
+        "away_woba": 0.3177,
+        "home_bp_era": 3.93,
+        "away_bp_era": 4.61,
+        "park_factor": 102,
+        "wx_mult": 0.9891
+      }
+    },
+    {
+      "gamePk": 824268,
+      "gameTime": "2026-06-07T17:40:00Z",
+      "status": "Preview",
+      "away": {
+        "id": 136,
+        "abbr": "SEA",
+        "name": "Seattle Mariners",
+        "short": "Mariners",
+        "primary": "#0C2C56",
+        "secondary": "#005C5C",
+        "logo": "https://www.mlbstatic.com/team-logos/136.svg"
+      },
+      "home": {
+        "id": 116,
+        "abbr": "DET",
+        "name": "Detroit Tigers",
+        "short": "Tigers",
+        "primary": "#0C2340",
+        "secondary": "#FA4616",
+        "logo": "https://www.mlbstatic.com/team-logos/116.svg"
+      },
+      "away_sp": {
+        "name": "Luis Castillo",
+        "ra9": 4.38,
+        "fip": 4.24,
+        "xera": 5.09
+      },
+      "home_sp": {
+        "name": "Jack Flaherty",
+        "ra9": 4.3,
+        "fip": 4.46,
+        "xera": 4.48
+      },
+      "model": {
+        "p_home": 0.4881158513348019,
+        "p_away": 0.5118841486651982,
+        "er_home": 4.09,
+        "er_away": 4.39
+      },
+      "park_factor": 97,
+      "weather": {
+        "applied": true,
+        "temp_f": 75.4,
+        "wind_mph": 9.8,
+        "wind_dir": 63,
+        "carry": 0.05
+      },
+      "inputs": {
+        "home_id": 116,
+        "away_id": 136,
+        "home_sp_id": 656427,
+        "away_sp_id": 622491,
+        "home_sp_ra9": 4.295,
+        "away_sp_ra9": 4.385,
+        "home_woba": 0.3101,
+        "away_woba": 0.317,
+        "home_bp_era": 4.02,
+        "away_bp_era": 3.47,
+        "park_factor": 97,
+        "wx_mult": 1.0069
+      }
+    },
+    {
+      "gamePk": 823857,
+      "gameTime": "2026-06-07T17:40:00Z",
+      "status": "Preview",
+      "away": {
+        "id": 139,
+        "abbr": "TB",
+        "name": "Tampa Bay Rays",
+        "short": "Rays",
+        "primary": "#092C5C",
+        "secondary": "#8FBCE6",
+        "logo": "https://www.mlbstatic.com/team-logos/139.svg"
+      },
+      "home": {
+        "id": 146,
+        "abbr": "MIA",
+        "name": "Miami Marlins",
+        "short": "Marlins",
+        "primary": "#00A3E0",
+        "secondary": "#EF3340",
+        "logo": "https://www.mlbstatic.com/team-logos/146.svg"
+      },
+      "away_sp": {
+        "name": "Griffin Jax",
+        "ra9": 4.52,
+        "fip": 5.36,
+        "xera": 5.09
+      },
+      "home_sp": {
+        "name": "Sandy Alcantara",
+        "ra9": 4.12,
+        "fip": 4.29,
+        "xera": 3.94
+      },
+      "model": {
+        "p_home": 0.5187968671055939,
+        "p_away": 0.4812031328944061,
+        "er_home": 4.51,
+        "er_away": 4.51
+      },
+      "park_factor": 97,
+      "weather": {
+        "applied": true,
+        "temp_f": 85.1,
+        "wind_mph": 12.7,
+        "wind_dir": 82,
+        "carry": 0.69
+      },
+      "inputs": {
+        "home_id": 146,
+        "away_id": 139,
+        "home_sp_id": 645261,
+        "away_sp_id": 643377,
+        "home_sp_ra9": 4.122,
+        "away_sp_ra9": 4.524,
+        "home_woba": 0.3127,
+        "away_woba": 0.3197,
+        "home_bp_era": 4.28,
+        "away_bp_era": 4.02,
+        "park_factor": 97,
+        "wx_mult": 1.0223
+      }
+    },
+    {
+      "gamePk": 824183,
+      "gameTime": "2026-06-07T18:10:00Z",
+      "status": "Preview",
+      "away": {
+        "id": 133,
+        "abbr": "ATH",
+        "name": "Athletics",
+        "short": "Athletics",
+        "primary": "#003831",
+        "secondary": "#EFB21E",
+        "logo": "https://www.mlbstatic.com/team-logos/133.svg"
+      },
+      "home": {
+        "id": 117,
+        "abbr": "HOU",
+        "name": "Houston Astros",
+        "short": "Astros",
+        "primary": "#002D62",
+        "secondary": "#EB6E1F",
+        "logo": "https://www.mlbstatic.com/team-logos/117.svg"
+      },
+      "away_sp": {
+        "name": "Gage Jump",
+        "ra9": 3.91,
+        "fip": 2.48,
+        "xera": 3.1
+      },
+      "home_sp": {
+        "name": "Mike Burrows",
+        "ra9": 4.64,
+        "fip": 5.62,
+        "xera": 4.55
+      },
+      "model": {
+        "p_home": 0.4487322852603099,
+        "p_away": 0.55126771473969,
+        "er_home": 4.46,
+        "er_away": 5.15
+      },
+      "park_factor": 101,
+      "weather": {
+        "applied": true,
+        "temp_f": 86.7,
+        "wind_mph": 12.4,
+        "wind_dir": 160,
+        "carry": -1.0
+      },
+      "inputs": {
+        "home_id": 117,
+        "away_id": 133,
+        "home_sp_id": 681347,
+        "away_sp_id": 695611,
+        "home_sp_ra9": 4.636,
+        "away_sp_ra9": 3.905,
+        "home_woba": 0.3208,
+        "away_woba": 0.3194,
+        "home_bp_era": 5.03,
+        "away_bp_era": 4.45,
+        "park_factor": 101,
+        "wx_mult": 0.9823
+      }
+    },
+    {
+      "gamePk": 823696,
+      "gameTime": "2026-06-07T18:10:00Z",
+      "status": "Preview",
+      "away": {
+        "id": 118,
+        "abbr": "KC",
+        "name": "Kansas City Royals",
+        "short": "Royals",
+        "primary": "#004687",
+        "secondary": "#BD9B60",
+        "logo": "https://www.mlbstatic.com/team-logos/118.svg"
+      },
+      "home": {
+        "id": 142,
+        "abbr": "MIN",
+        "name": "Minnesota Twins",
+        "short": "Twins",
+        "primary": "#002B5C",
+        "secondary": "#D31145",
+        "logo": "https://www.mlbstatic.com/team-logos/142.svg"
+      },
+      "away_sp": {
+        "name": "Noah Cameron",
+        "ra9": 4.01,
+        "fip": 3.44,
+        "xera": 4.34
+      },
+      "home_sp": {
+        "name": "Connor Prielipp",
+        "ra9": 4.0,
+        "fip": 3.79,
+        "xera": 3.8
+      },
+      "model": {
+        "p_home": 0.5268494888257867,
+        "p_away": 0.47315051117421325,
+        "er_home": 4.63,
+        "er_away": 4.55
+      },
+      "park_factor": 100,
+      "weather": {
+        "applied": true,
+        "temp_f": 75.9,
+        "wind_mph": 8.9,
+        "wind_dir": 127,
+        "carry": 1.0
+      },
+      "inputs": {
+        "home_id": 142,
+        "away_id": 118,
+        "home_sp_id": 687570,
+        "away_sp_id": 702070,
+        "home_sp_ra9": 3.996,
+        "away_sp_ra9": 4.009,
+        "home_woba": 0.3121,
+        "away_woba": 0.3053,
+        "home_bp_era": 4.63,
+        "away_bp_era": 4.46,
+        "park_factor": 100,
+        "wx_mult": 1.0577
+      }
+    },
+    {
+      "gamePk": 823047,
+      "gameTime": "2026-06-07T18:15:00Z",
+      "status": "Preview",
+      "away": {
+        "id": 113,
+        "abbr": "CIN",
+        "name": "Cincinnati Reds",
+        "short": "Reds",
+        "primary": "#C6011F",
+        "secondary": "#000000",
+        "logo": "https://www.mlbstatic.com/team-logos/113.svg"
+      },
+      "home": {
+        "id": 138,
+        "abbr": "STL",
+        "name": "St. Louis Cardinals",
+        "short": "Cardinals",
+        "primary": "#C41E3A",
+        "secondary": "#0C2340",
+        "logo": "https://www.mlbstatic.com/team-logos/138.svg"
+      },
+      "away_sp": {
+        "name": "Rhett Lowder",
+        "ra9": 4.25,
+        "fip": 3.83,
+        "xera": 5.06
+      },
+      "home_sp": {
+        "name": "Michael McGreevy",
+        "ra9": 4.55,
+        "fip": 4.16,
+        "xera": 5.69
+      },
+      "model": {
+        "p_home": 0.5171830908789689,
+        "p_away": 0.48281690912103115,
+        "er_home": 4.5,
+        "er_away": 4.51
+      },
+      "park_factor": 98,
+      "weather": {
+        "applied": true,
+        "temp_f": 76.2,
+        "wind_mph": 6.6,
+        "wind_dir": 168,
+        "carry": -0.28
+      },
+      "inputs": {
+        "home_id": 138,
+        "away_id": 113,
+        "home_sp_id": 700241,
+        "away_sp_id": 695076,
+        "home_sp_ra9": 4.547,
+        "away_sp_ra9": 4.252,
+        "home_woba": 0.3103,
+        "away_woba": 0.3132,
+        "home_bp_era": 4.14,
+        "away_bp_era": 4.76,
+        "park_factor": 98,
+        "wx_mult": 0.9952
+      }
+    },
+    {
+      "gamePk": 822890,
+      "gameTime": "2026-06-07T18:35:00Z",
+      "status": "Preview",
+      "away": {
+        "id": 114,
+        "abbr": "CLE",
+        "name": "Cleveland Guardians",
+        "short": "Guardians",
+        "primary": "#00385D",
+        "secondary": "#E50022",
+        "logo": "https://www.mlbstatic.com/team-logos/114.svg"
+      },
+      "home": {
+        "id": 140,
+        "abbr": "TEX",
+        "name": "Texas Rangers",
+        "short": "Rangers",
+        "primary": "#003278",
+        "secondary": "#C0111F",
+        "logo": "https://www.mlbstatic.com/team-logos/140.svg"
+      },
+      "away_sp": {
+        "name": "Joey Cantillo",
+        "ra9": 4.31,
+        "fip": 4.71,
+        "xera": 4.25
+      },
+      "home_sp": {
+        "name": "Jacob deGrom",
+        "ra9": 4.0,
+        "fip": 3.96,
+        "xera": 3.8
+      },
+      "model": {
+        "p_home": 0.5386255772092562,
+        "p_away": 0.4613744227907438,
+        "er_home": 4.21,
+        "er_away": 4.0
+      },
+      "park_factor": 101,
+      "weather": {
+        "applied": true,
+        "temp_f": 87.6,
+        "wind_mph": 13.4,
+        "wind_dir": 165,
+        "carry": -0.71
+      },
+      "inputs": {
+        "home_id": 140,
+        "away_id": 114,
+        "home_sp_id": 594798,
+        "away_sp_id": 676282,
+        "home_sp_ra9": 4.0,
+        "away_sp_ra9": 4.308,
+        "home_woba": 0.3089,
+        "away_woba": 0.3085,
+        "home_bp_era": 3.72,
+        "away_bp_era": 3.73,
+        "park_factor": 101,
+        "wx_mult": 0.9877
+      }
+    },
+    {
+      "gamePk": 824349,
+      "gameTime": "2026-06-07T19:10:00Z",
+      "status": "Preview",
+      "away": {
+        "id": 158,
+        "abbr": "MIL",
+        "name": "Milwaukee Brewers",
+        "short": "Brewers",
+        "primary": "#12284B",
+        "secondary": "#FFC52F",
+        "logo": "https://www.mlbstatic.com/team-logos/158.svg"
+      },
+      "home": {
+        "id": 115,
+        "abbr": "COL",
+        "name": "Colorado Rockies",
+        "short": "Rockies",
+        "primary": "#33006F",
+        "secondary": "#C4CED4",
+        "logo": "https://www.mlbstatic.com/team-logos/115.svg"
+      },
+      "away_sp": {
+        "name": "Shane Drohan",
+        "ra9": 3.72,
+        "fip": 2.83,
+        "xera": 3.01
+      },
+      "home_sp": {
+        "name": "Kyle Freeland",
+        "ra9": 5.07,
+        "fip": 6.13,
+        "xera": 6.38
+      },
+      "model": {
+        "p_home": 0.3172519502849375,
+        "p_away": 0.6827480497150624,
+        "er_home": 4.33,
+        "er_away": 6.41
+      },
+      "park_factor": 112,
+      "weather": {
+        "applied": true,
+        "temp_f": 89.3,
+        "wind_mph": 9.7,
+        "wind_dir": 293,
+        "carry": 0.33
+      },
+      "inputs": {
+        "home_id": 115,
+        "away_id": 158,
+        "home_sp_id": 607536,
+        "away_sp_id": 675660,
+        "home_sp_ra9": 5.073,
+        "away_sp_ra9": 3.715,
+        "home_woba": 0.3137,
+        "away_woba": 0.3147,
+        "home_bp_era": 5.46,
+        "away_bp_era": 3.26,
+        "park_factor": 112,
+        "wx_mult": 1.0327
+      }
+    },
+    {
+      "gamePk": 825074,
+      "gameTime": "2026-06-07T19:15:00Z",
+      "status": "Preview",
+      "away": {
+        "id": 120,
+        "abbr": "WSH",
+        "name": "Washington Nationals",
+        "short": "Nationals",
+        "primary": "#AB0003",
+        "secondary": "#14225A",
+        "logo": "https://www.mlbstatic.com/team-logos/120.svg"
+      },
+      "home": {
+        "id": 109,
+        "abbr": "AZ",
+        "name": "Arizona Diamondbacks",
+        "short": "D-backs",
+        "primary": "#A71930",
+        "secondary": "#E3D4AD",
+        "logo": "https://www.mlbstatic.com/team-logos/109.svg"
+      },
+      "away_sp": {
+        "name": "Cade Cavalli",
+        "ra9": 3.8,
+        "fip": 3.04,
+        "xera": 3.96
+      },
+      "home_sp": {
+        "name": "Michael Soroka",
+        "ra9": 3.82,
+        "fip": 3.0,
+        "xera": 4.08
+      },
+      "model": {
+        "p_home": 0.5182443378117765,
+        "p_away": 0.4817556621882235,
+        "er_home": 4.39,
+        "er_away": 4.39
+      },
+      "park_factor": 103,
+      "weather": {
+        "applied": true,
+        "temp_f": 96.6,
+        "wind_mph": 20.3,
+        "wind_dir": 249,
+        "carry": -0.36
+      },
+      "inputs": {
+        "home_id": 109,
+        "away_id": 120,
+        "home_sp_id": 647336,
+        "away_sp_id": 676917,
+        "home_sp_ra9": 3.818,
+        "away_sp_ra9": 3.804,
+        "home_woba": 0.3092,
+        "away_woba": 0.3228,
+        "home_bp_era": 4.0,
+        "away_bp_era": 4.71,
+        "park_factor": 103,
+        "wx_mult": 0.9937
+      }
+    },
+    {
+      "gamePk": 823941,
+      "gameTime": "2026-06-07T20:10:00Z",
+      "status": "Preview",
+      "away": {
+        "id": 108,
+        "abbr": "LAA",
+        "name": "Los Angeles Angels",
+        "short": "Angels",
+        "primary": "#BA0021",
+        "secondary": "#003263",
+        "logo": "https://www.mlbstatic.com/team-logos/108.svg"
+      },
+      "home": {
+        "id": 119,
+        "abbr": "LAD",
+        "name": "Los Angeles Dodgers",
+        "short": "Dodgers",
+        "primary": "#005A9C",
+        "secondary": "#EF3E42",
+        "logo": "https://www.mlbstatic.com/team-logos/119.svg"
+      },
+      "away_sp": {
+        "name": "TBD",
+        "ra9": 4.13,
+        "fip": null,
+        "xera": null
+      },
+      "home_sp": {
+        "name": "Emmet Sheehan",
+        "ra9": 4.08,
+        "fip": 4.36,
+        "xera": 3.72
+      },
+      "model": {
+        "p_home": 0.6514702356643141,
+        "p_away": 0.34852976433568594,
+        "er_home": 5.09,
+        "er_away": 3.71
+      },
+      "park_factor": 99,
+      "weather": {
+        "applied": true,
+        "temp_f": 70.2,
+        "wind_mph": 8.7,
+        "wind_dir": 235,
+        "carry": -0.87
+      },
+      "inputs": {
+        "home_id": 119,
+        "away_id": 108,
+        "home_sp_id": 686218,
+        "away_sp_id": null,
+        "home_sp_ra9": 4.084,
+        "away_sp_ra9": 4.128,
+        "home_woba": 0.3442,
+        "away_woba": 0.3132,
+        "home_bp_era": 3.08,
+        "away_bp_era": 4.85,
+        "park_factor": 99,
+        "wx_mult": 0.9621
+      }
+    },
+    {
+      "gamePk": 823291,
+      "gameTime": "2026-06-07T20:10:00Z",
+      "status": "Preview",
+      "away": {
+        "id": 121,
+        "abbr": "NYM",
+        "name": "New York Mets",
+        "short": "Mets",
+        "primary": "#002D72",
+        "secondary": "#FF5910",
+        "logo": "https://www.mlbstatic.com/team-logos/121.svg"
+      },
+      "home": {
+        "id": 135,
+        "abbr": "SD",
+        "name": "San Diego Padres",
+        "short": "Padres",
+        "primary": "#2F241D",
+        "secondary": "#FFC425",
+        "logo": "https://www.mlbstatic.com/team-logos/135.svg"
+      },
+      "away_sp": {
+        "name": "TBD",
+        "ra9": 4.13,
+        "fip": null,
+        "xera": null
+      },
+      "home_sp": {
+        "name": "Randy V\u00e1squez",
+        "ra9": 4.73,
+        "fip": 4.38,
+        "xera": 6.18
+      },
+      "model": {
+        "p_home": 0.48195097205358783,
+        "p_away": 0.5180490279464122,
+        "er_home": 3.49,
+        "er_away": 3.85
+      },
+      "park_factor": 96,
+      "weather": {
+        "applied": true,
+        "temp_f": 64.6,
+        "wind_mph": 8.1,
+        "wind_dir": 224,
+        "carry": -0.72
+      },
+      "inputs": {
+        "home_id": 135,
+        "away_id": 121,
+        "home_sp_id": 681190,
+        "away_sp_id": null,
+        "home_sp_ra9": 4.727,
+        "away_sp_ra9": 4.128,
+        "home_woba": 0.2894,
+        "away_woba": 0.2897,
+        "home_bp_era": 3.93,
+        "away_bp_era": 3.83,
+        "park_factor": 96,
+        "wx_mult": 0.9672
+      }
+    },
+    {
+      "gamePk": 824670,
+      "gameTime": "2026-06-08T00:30:00Z",
+      "status": "Preview",
+      "away": {
+        "id": 137,
+        "abbr": "SF",
+        "name": "San Francisco Giants",
+        "short": "Giants",
+        "primary": "#FD5A1E",
+        "secondary": "#27251F",
+        "logo": "https://www.mlbstatic.com/team-logos/137.svg"
+      },
+      "home": {
+        "id": 112,
+        "abbr": "CHC",
+        "name": "Chicago Cubs",
+        "short": "Cubs",
+        "primary": "#0E3386",
+        "secondary": "#CC3433",
+        "logo": "https://www.mlbstatic.com/team-logos/112.svg"
+      },
+      "away_sp": {
+        "name": "Trevor McDonald",
+        "ra9": 4.0,
+        "fip": 3.71,
+        "xera": 3.83
+      },
+      "home_sp": {
+        "name": "Jameson Taillon",
+        "ra9": 5.01,
+        "fip": 6.4,
+        "xera": 5.23
+      },
+      "model": {
+        "p_home": 0.4934676892983019,
+        "p_away": 0.5065323107016981,
+        "er_home": 4.63,
+        "er_away": 4.88
+      },
+      "park_factor": 100,
+      "weather": {
+        "applied": true,
+        "temp_f": 67.7,
+        "wind_mph": 6.5,
+        "wind_dir": 124,
+        "carry": 0.05
+      },
+      "inputs": {
+        "home_id": 112,
+        "away_id": 137,
+        "home_sp_id": 592791,
+        "away_sp_id": 686790,
+        "home_sp_ra9": 5.012,
+        "away_sp_ra9": 3.998,
+        "home_woba": 0.3219,
+        "away_woba": 0.3105,
+        "home_bp_era": 4.17,
+        "away_bp_era": 4.58,
+        "park_factor": 100,
+        "wx_mult": 1.0004
+      }
+    }
+  ]
+}

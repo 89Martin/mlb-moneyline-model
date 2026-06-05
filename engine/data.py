@@ -168,6 +168,40 @@ def fetch_pitcher_season(pid, year):
     return data
 
 
+def fetch_pitcher_pool(year):
+    """All pitchers' season lines (id, name, team, K/BB/HR/IP) in one call —
+    used to build the client pitcher-override list."""
+    def build():
+        d = _get(f"{_API}/stats", {"stats": "season", "group": "pitching",
+                                   "season": year, "sportId": 1,
+                                   "playerPool": "all", "limit": 3000})
+        def f(v):
+            try:
+                return float(v)
+            except (TypeError, ValueError):
+                return 0.0
+        splits = d.get("stats", [{}])[0].get("splits", [])
+        out = []
+        for sp in splits:
+            pl = sp.get("player", {})
+            tm = sp.get("team", {})
+            s = sp["stat"]
+            out.append({
+                "id": pl.get("id"), "name": pl.get("fullName"),
+                "team_id": tm.get("id"),
+                "ip": f(s.get("inningsPitched")),
+                "bb": f(s.get("baseOnBalls")),
+                "hbp": f(s.get("hitByPitch")),
+                "k": f(s.get("strikeOuts")),
+                "hr": f(s.get("homeRuns")),
+                "gs": int(f(s.get("gamesStarted"))),
+                "era": f(s.get("era")),
+            })
+        return out
+    data, _ = _cached(f"pitcher_pool_{year}", build, max_age_hours=18)
+    return data
+
+
 def fetch_team_hitting(year):
     """Per-team season hitting -> computed team wOBA, plus league mean wOBA."""
     def build():

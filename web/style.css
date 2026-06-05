@@ -90,8 +90,17 @@ body{
 .sp{font-size:12px;color:var(--mut);flex:1}
 .sp.home-sp{text-align:right}
 .sp b{color:var(--txt);font-weight:600;display:block;font-size:12.5px}
+.sp.home-sp b{display:flex;flex-direction:row-reverse;align-items:center;gap:5px}
 .sp .rp{color:var(--mut2);font-size:11px}
 .sp .rp .v{color:#aeb9d4}
+.spedit,.sprevert,.spcancel{background:none;border:none;cursor:pointer;font-size:11px;
+  color:var(--mut2);padding:0 2px;margin-left:4px;line-height:1}
+.spedit:hover,.sprevert:hover,.spcancel:hover{color:var(--accent)}
+.sprevert{color:var(--warn)}
+.manualtag{color:var(--warn);font-weight:700;text-transform:uppercase;font-size:9px;letter-spacing:.05em}
+.spinput{width:130px;max-width:62%;background:var(--card2);border:1px solid var(--accent);
+  color:var(--txt);border-radius:8px;padding:5px 7px;font-size:12px}
+.spinput:focus{outline:none}
 
 /* probability bar */
 .probbar{display:flex;height:8px;margin:0 18px;border-radius:6px;overflow:hidden;background:#0e1422}

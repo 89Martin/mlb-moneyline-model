@@ -49,8 +49,10 @@ def model_win_probs(game, bundle, use_weather=True, p=model.PARAMS):
     a_sp_ra9, a_sp_detail = model.starter_ra9(a_sp_line, a_sp_sav, lg_era, p)
 
     # staff = starter + bullpen
-    h_staff = model.staff_ra9(h_sp_ra9, _team_era(bundle, game["home_id"], lg_era), p)
-    a_staff = model.staff_ra9(a_sp_ra9, _team_era(bundle, game["away_id"], lg_era), p)
+    h_bp_era = _team_era(bundle, game["home_id"], lg_era)
+    a_bp_era = _team_era(bundle, game["away_id"], lg_era)
+    h_staff = model.staff_ra9(h_sp_ra9, h_bp_era, p)
+    a_staff = model.staff_ra9(a_sp_ra9, a_bp_era, p)
 
     # weather (open/retractable parks)
     wx_mult, wx_detail = 1.0, {"applied": False}
@@ -81,7 +83,9 @@ def model_win_probs(game, bundle, use_weather=True, p=model.PARAMS):
             "home_staff_ra9": round(h_staff, 2),
             "away_staff_ra9": round(a_staff, 2),
             "home_woba": h_woba, "away_woba": a_woba,
-            "park_factor": park, "weather": wx_detail,
+            "home_bp_era": round(h_bp_era, 3), "away_bp_era": round(a_bp_era, 3),
+            "home_sp_ra9": round(h_sp_ra9, 3), "away_sp_ra9": round(a_sp_ra9, 3),
+            "park_factor": park, "wx_mult": round(wx_mult, 4), "weather": wx_detail,
         },
     }
 

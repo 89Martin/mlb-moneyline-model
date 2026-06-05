@@ -5,7 +5,8 @@
 
 const state = { slate: null, params: null, bankroll: 1000, date: null,
                 index: null, kellyFraction: 0.25, stakeMode: "kelly",
-                flatUnit: 20, minEdge: 0.03, greenOnly: false };
+                flatUnit: 20, minEdge: 0.03, greenOnly: false,
+                pitchers: {}, pitcherLabel: new Map(), engine: null, overrides: {} };
 
 /* ---------- odds math (mirrors engine/model.py) ---------- */
 const americanToProb = o => (o == null || (o > -100 && o < 100)) ? null : (o > 0 ? 100 / (o + 100) : (-o) / (-o + 100));
@@ -49,18 +50,113 @@ function parseOdds(str){
   return isNaN(n) ? null : n;
 }
 
+/* ---------- win-prob recompute (mirrors engine, for starter overrides) ---------- */
+function erf(x){                                  // Abramowitz & Stegun 7.1.26
+  const s = x < 0 ? -1 : 1; x = Math.abs(x);
+  const t = 1 / (1 + 0.3275911 * x);
+  const y = 1 - (((((1.061405429*t - 1.453152027)*t) + 1.421413741)*t - 0.284496736)*t + 0.254829592)*t*Math.exp(-x*x);
+  return s * y;
+}
+function computeWinProb(inp, aRa, hRa){
+  const E = state.engine;
+  const staff = (sp, bp) => (E.sp_innings*sp + E.bp_innings*E.bullpen_adj*bp) / (E.sp_innings + E.bp_innings);
+  const hStaff = staff(hRa, inp.home_bp_era), aStaff = staff(aRa, inp.away_bp_era);
+  const er = (woba, oppStaff) => E.lg_rg * Math.pow(woba/E.lg_woba, E.off_exponent)
+             * (oppStaff/E.lg_era) * (inp.park_factor/100) * inp.wx_mult;
+  const erHome = er(inp.home_woba, aStaff), erAway = er(inp.away_woba, hStaff);
+  const margin = (erHome + E.hfa_runs) - erAway;
+  const pHome = 0.5 * (1 + erf(margin / (E.margin_sigma * Math.SQRT2)));
+  return {p_home: pHome, p_away: 1 - pHome,
+          er_home: Math.round(erHome*100)/100, er_away: Math.round(erAway*100)/100};
+}
+function effectiveModel(game){
+  const ov = state.overrides[game.gamePk];
+  if(!ov || (ov.away == null && ov.home == null) || !game.inputs) return game.model;
+  const inp = game.inputs;
+  const aRa = (ov.away != null && state.pitchers[ov.away]) ? state.pitchers[ov.away].ra9 : inp.away_sp_ra9;
+  const hRa = (ov.home != null && state.pitchers[ov.home]) ? state.pitchers[ov.home].ra9 : inp.home_sp_ra9;
+  return computeWinProb(inp, aRa, hRa);
+}
+function effectiveSp(game, side){
+  const ov = state.overrides[game.gamePk];
+  const id = ov && ov[side];
+  if(id != null && state.pitchers[id]){
+    const p = state.pitchers[id];
+    return {name: p.name, ra9: p.ra9, fip: p.fip, xera: p.xera, overridden: true};
+  }
+  return Object.assign({}, game[side + "_sp"], {overridden: false});
+}
+
+function setOverride(game, side, id){
+  const o = state.overrides[game.gamePk] || {};
+  o[side] = id; state.overrides[game.gamePk] = o; saveOverrides();
+}
+function clearOverride(game, side){
+  const o = state.overrides[game.gamePk]; if(!o) return;
+  delete o[side];
+  if(o.away == null && o.home == null) delete state.overrides[game.gamePk];
+  saveOverrides();
+}
+function saveOverrides(){ localStorage.setItem("mlb_sp_" + state.date, JSON.stringify(state.overrides)); }
+
 /* ---------- render ---------- */
-function spLine(sp){
+function spInner(sp){
   const bits = [`RA9 <span class="v">${sp.ra9 ?? "—"}</span>`];
   if(sp.fip != null) bits.push(`FIP <span class="v">${sp.fip}</span>`);
   if(sp.xera != null) bits.push(`xERA <span class="v">${sp.xera}</span>`);
-  return `<b>${sp.name}</b><span class="rp">${bits.join(" · ")}</span>`;
+  return `<b><span class="spname">${sp.name}</span>` +
+         `<button class="spedit" title="Set the starting pitcher">✎</button>` +
+         `${sp.overridden ? '<button class="sprevert" title="Revert to listed starter">↺</button>' : ''}</b>` +
+         `<span class="rp">${sp.overridden ? '<span class="manualtag">manual</span> · ' : ''}${bits.join(" · ")}</span>`;
+}
+
+function renderSp(root, game, side, editing){
+  const cell = root.querySelector("." + side + "-sp");
+  if(editing){
+    cell.innerHTML = `<input class="spinput" list="pitcher-list" placeholder="Type pitcher name…" autocomplete="off" />` +
+                     `<button class="spcancel" title="Cancel">✕</button>`;
+    const input = cell.querySelector(".spinput");
+    setTimeout(() => input.focus(), 0);
+    const commit = () => {
+      const id = state.pitcherLabel.get(input.value.trim());
+      if(id != null) setOverride(game, side, id);
+      renderModel(game, root); recompute(game, root); refreshEmptyState();
+    };
+    input.addEventListener("change", commit);
+    input.addEventListener("keydown", e => {
+      if(e.key === "Enter") commit();
+      else if(e.key === "Escape") renderSp(root, game, side, false);
+    });
+    cell.querySelector(".spcancel").addEventListener("click", () => renderSp(root, game, side, false));
+    return;
+  }
+  cell.innerHTML = spInner(effectiveSp(game, side));
+  cell.querySelector(".spedit").addEventListener("click", () => renderSp(root, game, side, true));
+  const rev = cell.querySelector(".sprevert");
+  if(rev) rev.addEventListener("click", () => {
+    clearOverride(game, side);
+    renderModel(game, root); recompute(game, root); refreshEmptyState();
+  });
+}
+
+function renderModel(game, root){
+  const m = effectiveModel(game), a = game.away, h = game.home;
+  root.querySelector(".away-fill").style.width = (m.p_away * 100) + "%";
+  root.querySelector(".home-fill").style.width = (m.p_home * 100) + "%";
+  root.querySelector(".awayp").textContent = `${a.abbr} ${pct(m.p_away)}`;
+  root.querySelector(".homep").textContent = `${pct(m.p_home)} ${h.abbr}`;
+  let env = `proj ${m.er_away}–${m.er_home}`;
+  if(game.weather && game.weather.applied && game.weather.temp_f != null)
+    env += ` · ${Math.round(game.weather.temp_f)}°`;
+  root.querySelector(".env").textContent = env;
+  renderSp(root, game, "away", false);
+  renderSp(root, game, "home", false);
 }
 
 function buildCard(game, savedOdds){
   const tpl = document.getElementById("card-tpl").content.cloneNode(true);
   const root = tpl.querySelector(".card");
-  const a = game.away, h = game.home, m = game.model;
+  const a = game.away, h = game.home;
   root.style.setProperty("--awayc", a.primary);
   root.style.setProperty("--homec", h.primary);
   root.dataset.pk = game.gamePk;
@@ -74,17 +170,7 @@ function buildCard(game, savedOdds){
   const t = game.gameTime ? new Date(game.gameTime).toLocaleTimeString([], {hour:"numeric", minute:"2-digit"}) : "";
   root.querySelector(".gtime").textContent = t;
 
-  root.querySelector(".away-sp").innerHTML = spLine(game.away_sp);
-  root.querySelector(".home-sp").innerHTML = spLine(game.home_sp);
-
-  root.querySelector(".away-fill").style.width = (m.p_away * 100) + "%";
-  root.querySelector(".home-fill").style.width = (m.p_home * 100) + "%";
-  root.querySelector(".awayp").textContent = `${a.abbr} ${pct(m.p_away)}`;
-  root.querySelector(".homep").textContent = `${pct(m.p_home)} ${h.abbr}`;
-  let env = `proj ${m.er_away}–${m.er_home}`;
-  if(game.weather && game.weather.applied && game.weather.temp_f != null)
-    env += ` · ${Math.round(game.weather.temp_f)}°`;
-  root.querySelector(".env").textContent = env;
+  renderModel(game, root);          // prob bar, win%, projection, starter lines
 
   // labels w/ color dots
   const al = root.querySelector(".away-label"), hl = root.querySelector(".home-label");
@@ -149,7 +235,7 @@ const scoreColor = s => s >= 67 ? "green" : (s >= 40 ? "yellow" : "red");
 
 function recompute(game, root){
   const P = Object.assign({}, state.params, {kelly_fraction: state.kellyFraction});
-  const m = game.model, BR = state.bankroll;
+  const m = effectiveModel(game), BR = state.bankroll;
   const aBest = parseOdds(root.querySelector(".away-best").value);
   const aPin  = parseOdds(root.querySelector(".away-pin").value);
   const hBest = parseOdds(root.querySelector(".home-best").value);
@@ -270,6 +356,11 @@ async function loadSlate(dateStr){
   }
   state.params = state.slate.params;
   state.date = state.slate.date;
+  const lg = state.slate.league || {};
+  state.engine = Object.assign({}, state.params,
+    {lg_woba: lg.woba, lg_rg: lg.rg, lg_era: lg.era});
+  try { state.overrides = JSON.parse(localStorage.getItem("mlb_sp_" + state.date)) || {}; }
+  catch { state.overrides = {}; }
   document.getElementById("date-select").value = dateStr;
   renderHeader();
   renderAll();
@@ -358,6 +449,21 @@ async function init(){
     localStorage.setItem("mlb_greenonly", state.greenOnly ? "1" : "0");
     applyGreenFilter();
   });
+
+  // pitcher pool for manual starter overrides (best-effort; non-fatal)
+  try {
+    const res = await fetch("data/pitchers.json?" + Date.now());
+    state.pitchers = await res.json();
+    const dl = document.getElementById("pitcher-list");
+    const frag = document.createDocumentFragment();
+    for(const id in state.pitchers){
+      const p = state.pitchers[id];
+      const label = `${p.name}${p.abbr ? " (" + p.abbr + ")" : ""}`;
+      state.pitcherLabel.set(label, id);
+      const o = document.createElement("option"); o.value = label; frag.appendChild(o);
+    }
+    if(dl) dl.appendChild(frag);
+  } catch(e){ /* override picker just won't have suggestions */ }
 
   // index (available dates) + date picker
   try {
