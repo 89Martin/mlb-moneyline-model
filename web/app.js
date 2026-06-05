@@ -112,6 +112,19 @@ function onOddsChange(game, root){
   recompute(game, root);
 }
 
+/* Bet Score 0-100: edge-driven, with a confidence haircut when the edge is
+   model-only (no sharp confirmation) or a starter is TBD. Tuned so the backtest
+   sweet spot (~3% edge) lands at the green threshold. */
+function betScore(edge, basis, tbd){
+  if(edge == null) return null;
+  let s = 45 + 900 * edge;                 // 0%→45, 3%→72, 5%→90, -2%→27
+  s = Math.max(3, Math.min(97, s));
+  if(basis === "model") s *= 0.88;         // not sharp-confirmed -> caution
+  if(tbd) s *= 0.85;                        // unknown starter -> lower confidence
+  return Math.round(Math.max(0, Math.min(100, s)));
+}
+const scoreColor = s => s >= 67 ? "green" : (s >= 40 ? "yellow" : "red");
+
 function recompute(game, root){
   const P = Object.assign({}, state.params, {kelly_fraction: state.kellyFraction});
   const m = game.model, BR = state.bankroll;
@@ -120,20 +133,37 @@ function recompute(game, root){
   const hBest = parseOdds(root.querySelector(".home-best").value);
   const hPin  = parseOdds(root.querySelector(".home-pin").value);
 
-  const [hNov, aNov] = devigTwoWay(hPin, aPin);   // null unless both Pinnacle sides entered
-  const pHome = blendWithMarket(m.p_home, hNov, P.market_blend);
+  const haveSharp = (aPin != null && hPin != null);
+  const [hPinNov, aPinNov] = haveSharp ? devigTwoWay(hPin, aPin) : [null, null];
+  const haveBothBest = (aBest != null && hBest != null);
+  const [hBestNov, aBestNov] = haveBothBest ? devigTwoWay(hBest, aBest) : [null, null];
+
+  // Blend toward the market only when a sharp (Pinnacle) line is present;
+  // otherwise use the pure model so the "model edge" is genuinely the model's.
+  const pHome = haveSharp ? blendWithMarket(m.p_home, hPinNov, P.market_blend) : m.p_home;
   const pAway = 1 - pHome;
+  const basis = haveSharp ? "sharp" : "model";
+  const tbd = (game.away_sp.name === "TBD" || game.home_sp.name === "TBD");
+
+  // market probability a side's edge is measured against:
+  //   sharp  -> Pinnacle no-vig   (most reliable)
+  //   both best -> best no-vig    (soft-market proxy when no sharp yet)
+  //   one best  -> that price's implied (vig-included, conservative)
+  function mkt(side){
+    if(haveSharp)    return side === "home" ? hPinNov : aPinNov;
+    if(haveBothBest) return side === "home" ? hBestNov : aBestNov;
+    return americanToProb(side === "home" ? hBest : aBest);
+  }
 
   const sides = [
-    {key:"away", p:pAway, nov:aNov, best:aBest, team:game.away,
-     edgeEl:root.querySelector(".away-edge")},
-    {key:"home", p:pHome, nov:hNov, best:hBest, team:game.home,
-     edgeEl:root.querySelector(".home-edge")},
+    {key:"away", p:pAway, best:aBest, team:game.away, edgeEl:root.querySelector(".away-edge")},
+    {key:"home", p:pHome, best:hBest, team:game.home, edgeEl:root.querySelector(".home-edge")},
   ];
 
-  let bestPlay = null;
+  let bestPlay = null, scored = null;
   for(const s of sides){
-    s.edge = s.nov == null ? null : s.p - s.nov;
+    const mp = mkt(s.key);
+    s.edge = (mp == null) ? null : s.p - mp;
     const el = s.edgeEl;
     el.classList.remove("pos", "neg");           // keep the .{side}-edge locator class
     if(s.edge == null){ el.textContent = "—"; }
@@ -141,10 +171,11 @@ function recompute(game, root){
       el.textContent = (s.edge >= 0 ? "+" : "") + (s.edge * 100).toFixed(1) + "%";
       el.classList.add(s.edge > 0 ? "pos" : "neg");
     }
+    if(s.edge != null && (!scored || s.edge > scored.edge)) scored = s;
     if(s.edge != null && s.edge >= state.minEdge && s.best != null){
       let stake, frac;
       if(state.stakeMode === "flat"){
-        stake = Math.min(state.flatUnit, BR);   // fixed unit per qualifying play
+        stake = Math.min(state.flatUnit, BR);    // fixed unit per qualifying play
         frac = BR > 0 ? stake / BR : 0;
       } else {
         [stake, frac] = kellyStake(s.p, s.best, BR, P);
@@ -154,7 +185,22 @@ function recompute(game, root){
     }
   }
 
+  // Bet Score badge (on the recommended side, else the best available side)
+  const badge = root.querySelector(".betscore");
+  const scoreSide = bestPlay ? bestPlay.side : scored;
+  if(scoreSide && scoreSide.edge != null){
+    const sc = betScore(scoreSide.edge, basis, tbd);
+    badge.hidden = false;
+    badge.className = "betscore score-" + scoreColor(sc);
+    badge.innerHTML = `<span class="sclabel">Bet score</span><span class="scnum">${sc}</span>`;
+    badge.title = `${sc}/100 · ${basis === "sharp" ? "edge vs Pinnacle (sharp)" : "model edge vs price (no sharp line)"}` +
+                  `${tbd ? " · starter TBD" : ""}`;
+  } else {
+    badge.hidden = true;
+  }
+
   const rec = root.querySelector(".rec");
+  const vsLabel = basis === "sharp" ? "vs Pinnacle" : "vs price";
   if(bestPlay){
     const s = bestPlay.side;
     const units = (bestPlay.stake / (BR * 0.01)).toFixed(1);
@@ -162,22 +208,28 @@ function recompute(game, root){
     rec.innerHTML = `<span class="tag">Bet</span>
       <span><b>${s.team.abbr}</b> ${fmtOdds(s.best)} —
       <span class="stake">$${bestPlay.stake.toFixed(2)}</span>
-      <span class="units">(${units}u · ${pct(s.p)} win · edge +${(s.edge*100).toFixed(1)}%)</span></span>`;
+      <span class="units">(${units}u · ${pct(s.p)} win · edge +${(s.edge*100).toFixed(1)}% ${vsLabel})</span></span>`;
     root.classList.add("is-bet");
   } else {
     rec.className = "rec";
     root.classList.remove("is-bet");
     const fairA = probToAmerican(pAway), fairH = probToAmerican(pHome);
-    const haveAnyPin = [aPin, hPin].some(x => x != null);
-    rec.innerHTML = haveAnyPin
-      ? `<span>No qualifying edge (need ≥ ${(state.minEdge*100).toFixed(0)}% vs Pinnacle).
-         Fair: ${game.away.abbr} ${fmtOdds(fairA)} / ${game.home.abbr} ${fmtOdds(fairH)}</span>`
-      : `<span>Fair line: ${game.away.abbr} ${fmtOdds(fairA)} / ${game.home.abbr} ${fmtOdds(fairH)}.
-         Enter both Pinnacle prices for an edge.</span>`;
+    if(scored && scored.edge != null){
+      rec.innerHTML = `<span>No qualifying edge (need ≥ ${(state.minEdge*100).toFixed(0)}%; best ${(scored.edge >= 0 ? "+" : "")}${(scored.edge*100).toFixed(1)}% ${vsLabel}).
+         Fair: ${game.away.abbr} ${fmtOdds(fairA)} / ${game.home.abbr} ${fmtOdds(fairH)}</span>`;
+    } else {
+      rec.innerHTML = `<span>Fair line: ${game.away.abbr} ${fmtOdds(fairA)} / ${game.home.abbr} ${fmtOdds(fairH)}.
+         Enter best odds for the model edge; add Pinnacle for the sharp edge.</span>`;
+    }
   }
 }
 
 const KELLY_LABEL = {"1":"Full", "0.5":"½", "0.25":"¼", "0.125":"⅛"};
+
+function localTodayStr(){
+  const n = new Date();
+  return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,"0")}-${String(n.getDate()).padStart(2,"0")}`;
+}
 
 async function loadSlate(dateStr){
   const wrap = document.getElementById("cards");
@@ -199,7 +251,7 @@ async function loadSlate(dateStr){
 
 function renderHeader(){
   const d = new Date(state.date + "T12:00:00");
-  const isToday = state.index && state.date === state.index.today;
+  const isToday = state.date === localTodayStr();
   document.getElementById("slate-date").textContent =
     (isToday ? "Today · " : "") +
     d.toLocaleDateString([], {weekday:"long", month:"long", day:"numeric", year:"numeric"});
@@ -282,11 +334,12 @@ async function init(){
   }
   const dSel = document.getElementById("date-select");
   dSel.innerHTML = "";
+  const lt = localTodayStr();
   for(const d of state.index.dates){
     const o = document.createElement("option");
     const dd = new Date(d.date + "T12:00:00");
     o.value = d.date;
-    o.textContent = (d.date === state.index.today ? "Today · " : "") +
+    o.textContent = (d.date === lt ? "Today · " : "") +
       dd.toLocaleDateString([], {weekday:"short", month:"short", day:"numeric"}) +
       `  (${d.games})`;
     dSel.appendChild(o);
@@ -295,7 +348,18 @@ async function init(){
   document.getElementById("date-prev").addEventListener("click", () => stepDate(-1));
   document.getElementById("date-next").addEventListener("click", () => stepDate(1));
 
-  await loadSlate(state.index.today);
+  // Auto-open on the *device's* today (not the build's date, which can lag a
+  // day behind). Fall back to the latest available date on/before today.
+  const now = new Date();
+  const localToday = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;
+  const available = state.index.dates.map(d => d.date);
+  let target = localToday;
+  if(!available.includes(target)){
+    const past = available.filter(d => d <= localToday);
+    target = past.length ? past[past.length - 1]
+           : (available.includes(state.index.today) ? state.index.today : available[0]);
+  }
+  await loadSlate(target);
 }
 
 function renderAll(){

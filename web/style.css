@@ -72,7 +72,15 @@ body{
 .abbr{font-weight:800;font-size:16px;letter-spacing:.3px}
 .full{font-size:11px;color:var(--mut)}
 .at{color:var(--mut2);font-size:12px;font-weight:700;padding:0 2px}
+.headright{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
 .gtime{font-size:11px;color:var(--mut2);white-space:nowrap;padding-top:4px}
+.betscore{display:flex;flex-direction:column;align-items:center;line-height:1;
+  border-radius:10px;padding:5px 9px 6px;min-width:46px;border:1px solid transparent}
+.betscore .sclabel{font-size:8px;text-transform:uppercase;letter-spacing:.07em;opacity:.85;font-weight:700}
+.betscore .scnum{font-size:19px;font-weight:800;margin-top:1px}
+.betscore.score-green{background:rgba(39,194,129,.16);border-color:var(--good);color:#7bf0bb}
+.betscore.score-yellow{background:rgba(240,180,41,.15);border-color:var(--warn);color:#ffd778}
+.betscore.score-red{background:rgba(255,90,106,.14);border-color:var(--bad);color:#ff97a2}
 
 .pitchers{display:flex;justify-content:space-between;gap:10px;padding:2px 18px 12px}
 .sp{font-size:12px;color:var(--mut);flex:1}
